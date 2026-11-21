@@ -1,0 +1,9 @@
+-keep class com.jayveerraj.musicplayer.metadata.metadata.NativeInputStream { *; }
+-keep class com.jayveerraj.musicplayer.metadata.metadata.Metadata { *; }
+-keep class com.jayveerraj.musicplayer.metadata.metadata.Properties { *; }
+-keep class com.jayveerraj.musicplayer.metadata.metadata.NativeTagMap { *; }
+-keep class com.jayveerraj.musicplayer.metadata.metadata.MetadataResult { *; }
+-keep class com.jayveerraj.musicplayer.metadata.metadata.MetadataResult$Success { *; }
+-keep class com.jayveerraj.musicplayer.metadata.metadata.MetadataResult$NoMetadata { *; }
+-keep class com.jayveerraj.musicplayer.metadata.metadata.MetadataResult$NotAudio { *; }
+-keep class com.jayveerraj.musicplayer.metadata.metadata.MetadataResult$ProviderFailed { *; }

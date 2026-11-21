@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Master parent theme -->
+    <style name="Theme.MusicPlayer" parent="Theme.Material3Expressive.DynamicColors.DayNight" />
+    <!-- Adds nicer selector attributes not supported on lollipop -->
+    <style name="Theme.MusicPlayer.V23" parent="Theme.MusicPlayer" />
+    <!-- Handles edge-to-edge on other styles variants -->
+    <style name="Theme.MusicPlayer.V27" parent="Theme.MusicPlayer.V23">
+        <item name="android:statusBarColor">@color/chrome_translucent</item>
+        <item name="android:navigationBarColor">@color/chrome_translucent</item>
+    </style>
+    <!-- Adds fully transparent system bars -->
+    <style name="Theme.MusicPlayer.V29" parent="Theme.MusicPlayer.V27" />
+    <!-- Adds an animated splash screen. -->
+    <style name="Theme.MusicPlayer.V31" parent="Theme.MusicPlayer.V29" />
+
+    <!-- Base theme -->
+    <style name="Theme.MusicPlayer.Base" parent="Theme.MusicPlayer.V31">
+
+        <!-- Material configuration -->
+<!--        <item name="colorOutline">@color/overlay_stroke</item>-->
+        <item name="motionSpringFastSpatial">@style/Motion.Material3.Spring.Standard.Fast.Spatial</item>
+        <item name="motionSpringFastEffects">@style/Motion.Material3.Spring.Standard.Fast.Effects</item>
+        <item name="motionSpringDefaultSpatial">
+            @style/Motion.Material3.Spring.Standard.Default.Spatial
+        </item>
+        <item name="motionSpringDefaultEffects">
+            @style/Motion.Material3.Spring.Standard.Default.Effects
+        </item>
+        <item name="motionSpringSlowSpatial">@style/Motion.Material3.Spring.Standard.Slow.Spatial</item>
+        <item name="motionSpringSlowEffects">@style/Motion.Material3.Spring.Standard.Slow.Effects</item>
+        <item name="appBarLayoutStyle">@style/Widget.MusicPlayer.AppBarLayout</item>
+        <item name="toolbarStyle">@style/Widget.MusicPlayer.Toolbar</item>
+        <item name="tabStyle">@style/Widget.MusicPlayer.TabLayout</item>
+        <item name="tabSecondaryStyle">@style/Widget.MusicPlayer.TabLayout.Secondary</item>
+        <item name="materialButtonStyle">@style/Widget.MusicPlayer.Button</item>
+        <item name="materialButtonTonalStyle">@style/Widget.MusicPlayer.Button.TonalButton</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.MusicPlayer.Button.OutlinedButton</item>
+        <item name="materialButtonElevatedStyle">@style/Widget.MusicPlayer.Button.ElevatedButton</item>
+        <item name="borderlessButtonStyle">@style/Widget.MusicPlayer.Button.TextButton</item>
+        <item name="snackbarButtonStyle">@style/Widget.MusicPlayer.Button.TextButton.Snackbar</item>
+        <item name="materialIconButtonStyle">@style/Widget.MusicPlayer.Button.Icon.Base</item>
+        <item name="materialIconButtonOutlinedStyle">
+            @style/Widget.Material3Expressive.Button.IconButton.Outlined
+        </item>
+        <item name="materialIconButtonFilledStyle">
+            @style/Widget.Material3Expressive.Button.IconButton.Filled
+        </item>
+        <item name="materialIconButtonFilledTonalStyle">
+            @style/Widget.Material3Expressive.Button.IconButton.Tonal
+        </item>
+        <item name="materialSplitButtonStyle">@style/Widget.MusicPlayer.SplitButton</item>
+        <item name="materialSplitButtonLeadingFilledStyle">
+            @style/Widget.MusicPlayer.SplitButton.LeadingButton.Filled
+        </item>
+        <item name="materialSplitButtonLeadingFilledTonalStyle">
+            @style/Widget.MusicPlayer.SplitButton.LeadingButton.Filled.Tonal
+        </item>
+        <item name="materialSplitButtonIconFilledStyle">
+            @style/Widget.MusicPlayer.SplitButton.IconButton.Filled
+        </item>
+        <item name="materialSplitButtonIconFilledTonalStyle">
+            @style/Widget.MusicPlayer.SplitButton.IconButton.Filled.Tonal
+        </item>
+        <item name="materialAlertDialogTheme">@style/Theme.MusicPlayer.Dialog</item>
+        <item name="sliderStyle">@style/Widget.MusicPlayer.Slider</item>
+        <item name="linearProgressIndicatorStyle">@style/Widget.MusicPlayer.LinearProgressIndicator</item>
+        <item name="bottomSheetStyle">@style/Widget.MusicPlayer.BottomSheet</item>
+        <item name="bottomSheetDialogTheme">@style/Widget.MusicPlayer.BottomSheet.Dialog</item>
+        <item name="bottomSheetDragHandleStyle">@style/Widget.MusicPlayer.BottomSheet.Handle</item>
+
+        <!-- typography -->
+        <!-- some of it is non-standard because the default material typography isnt actually
+        using emphasized styles when they are supposed to, and it just looks bad. -->
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.MusicPlayer.DisplayLarge</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.MusicPlayer.DisplayMedium</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.MusicPlayer.DisplaySmall</item>
+        <item name="textAppearanceDisplayLargeEmphasized">@style/TextAppearance.MusicPlayer.DisplayLarge.Emphasized</item>
+        <item name="textAppearanceDisplayMediumEmphasized">@style/TextAppearance.MusicPlayer.DisplayMedium.Emphasized</item>
+        <item name="textAppearanceDisplaySmallEmphasized">@style/TextAppearance.MusicPlayer.DisplaySmall.Emphasized</item>
+
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.MusicPlayer.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.MusicPlayer.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.MusicPlayer.HeadlineSmall</item>
+        <item name="textAppearanceHeadlineLargeEmphasized">@style/TextAppearance.MusicPlayer.HeadlineLarge.Emphasized</item>
+        <item name="textAppearanceHeadlineMediumEmphasized">@style/TextAppearance.MusicPlayer.HeadlineMedium.Emphasized</item>
+        <item name="textAppearanceHeadlineSmallEmphasized">@style/TextAppearance.MusicPlayer.HeadlineSmall.Emphasized</item>
+
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.MusicPlayer.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.MusicPlayer.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.MusicPlayer.TitleSmall</item>
+        <item name="textAppearanceTitleLargeEmphasized">@style/TextAppearance.MusicPlayer.TitleLarge.Emphasized</item>
+        <item name="textAppearanceTitleMediumEmphasized">@style/TextAppearance.MusicPlayer.TitleMedium.Emphasized</item>
+        <item name="textAppearanceTitleSmallEmphasized">@style/TextAppearance.MusicPlayer.TitleSmall.Emphasized</item>
+
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.MusicPlayer.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.MusicPlayer.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.MusicPlayer.LabelSmall</item>
+        <item name="textAppearanceLabelLargeEmphasized">@style/TextAppearance.MusicPlayer.LabelLarge.Emphasized</item>
+        <item name="textAppearanceLabelMediumEmphasized">@style/TextAppearance.MusicPlayer.LabelMedium.Emphasized</item>
+        <item name="textAppearanceLabelSmallEmphasized">@style/TextAppearance.MusicPlayer.LabelSmall.Emphasized</item>
+
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.MusicPlayer.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.MusicPlayer.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.MusicPlayer.BodySmall</item>
+        <item name="textAppearanceBodyLargeEmphasized">@style/TextAppearance.MusicPlayer.BodyLarge.Emphasized</item>
+        <item name="textAppearanceBodyMediumEmphasized">@style/TextAppearance.MusicPlayer.BodyMedium.Emphasized</item>
+        <item name="textAppearanceBodySmallEmphasized">@style/TextAppearance.MusicPlayer.BodySmall.Emphasized</item>
+
+        <!-- Fix dumb default android behavior -->
+        <item name="android:scrollbars">none</item>
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="colorControlHighlight">@color/sel_compat_ripple</item>
+        <item name="colorControlNormal">?attr/colorOnSurfaceVariant</item>
+        <item name="colorControlActivated">?attr/colorPrimary</item>
+
+        <!-- Work around hard-coded text highlight colors in the default Material3 theme -->
+        <item name="android:textColorHighlight">@color/overlay_text_highlight</item>
+        <item name="android:textColorHighlightInverse">@color/overlay_text_highlight_inverse</item>
+
+        <item name="preferenceTheme">@style/PreferenceTheme.MusicPlayer</item>
+        <item name="preferenceStyle">@style/Preference.MusicPlayer</item>
+        <item name="preferenceCategoryStyle">@style/Preference.MusicPlayer.PreferenceCategory</item>
+        <item name="dialogPreferenceStyle">@style/Preference.MusicPlayer.DialogPreference</item>
+        <item name="switchPreferenceCompatStyle">@style/Preference.MusicPlayer.SwitchPreferenceCompat
+        </item>
+        <item name="materialButtonGroupStyle">@style/Widget.MusicPlayer.MaterialButtonGroup</item>
+    </style>
+
+    <!-- Make sure blue is the default style instead of material purple -->
+    <style name="Theme.MusicPlayer.App" parent="@style/Theme.MusicPlayer.Blue" />
+
+    <!--
+    Theming widgets is technically possible below Android 12, but I *really* don't care enough
+    to bother with it.
+    -->
+    <style name="Theme.MusicPlayer.Widget" parent="@style/Theme.MusicPlayer.Blue" />
+</resources>

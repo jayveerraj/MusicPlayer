@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.MusicPlayer.V31" parent="Theme.MusicPlayer.V29" />
+
+    <!-- Use dynamic colors since that's assumed to be the setting used. -->
+    <style name="Theme.MusicPlayer.App" parent="Theme.MusicPlayer.Base" />
+
+    <style name="Theme.MusicPlayer.Widget" parent="@android:style/Theme.DeviceDefault.DayNight">
+        <item name="colorPrimary">?android:attr/colorAccent</item>
+        <item name="colorOnPrimary">?attr/colorSurface</item>
+
+        <item name="colorSurface">@color/widget_surface</item>
+        <item name="colorSurfaceInverse">@color/widget_surface_inverse</item>
+        <item name="colorOnSurfaceInverse">@color/widget_on_surface_inverse</item>
+
+        <item name="colorControlNormal">?android:attr/colorControlNormal</item>
+    </style>
+</resources>
