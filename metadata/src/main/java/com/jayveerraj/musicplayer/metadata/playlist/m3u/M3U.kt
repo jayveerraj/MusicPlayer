@@ -21,6 +21,7 @@ package com.jayveerraj.musicplayer.metadata.playlist.m3u
 import android.content.Context
 import com.jayveerraj.musicplayer.metadata.Playlist
 import com.jayveerraj.musicplayer.metadata.fs.Components
+import com.jayveerraj.musicplayer.metadata.fs.File
 import com.jayveerraj.musicplayer.metadata.fs.Path
 import com.jayveerraj.musicplayer.metadata.fs.Volume
 import com.jayveerraj.musicplayer.metadata.fs.path.VolumeManager
@@ -68,6 +69,22 @@ abstract class M3U {
     companion object {
         /** The mime type used for M3U files by the android system. */
         const val MIME_TYPE = "audio/x-mpegurl"
+
+        private val MIME_TYPES =
+            setOf(
+                MIME_TYPE,
+                "audio/mpegurl",
+                "application/x-mpegurl",
+                "application/mpegurl",
+                "application/vnd.apple.mpegurl",
+            )
+
+        /** Whether the given [file] looks like an M3U playlist, by mime type or extension. */
+        fun isPlaylistFile(file: File): Boolean {
+            if (file.mimeType.lowercase() in MIME_TYPES) return true
+            val name = file.path.name?.lowercase() ?: return false
+            return name.endsWith(".m3u") || name.endsWith(".m3u8")
+        }
 
         internal fun from(context: Context): M3U = M3UImpl(VolumeManager.from(context))
     }

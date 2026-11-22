@@ -6,6 +6,8 @@ A simple, offline-first music player for Android.
 
 - Browse your library by songs, albums, artists, genres, playlists and folders
 - Synced lyrics from embedded tags
+- Home feed with top songs, playlists, genre mixes and favourite artists
+- Music folders and `.m3u`/`.m3u8` files show up as playlists
 
 ## Building
 

@@ -19,6 +19,7 @@
 package com.jayveerraj.musicplayer.metadata
 
 import android.content.Context
+import com.jayveerraj.musicplayer.metadata.fs.File
 import com.jayveerraj.musicplayer.metadata.pipeline.EvaluateStep
 import com.jayveerraj.musicplayer.metadata.pipeline.ExploreStep
 import com.jayveerraj.musicplayer.metadata.pipeline.Explored
@@ -26,6 +27,7 @@ import com.jayveerraj.musicplayer.metadata.pipeline.ExtractStep
 import com.jayveerraj.musicplayer.metadata.pipeline.Extracted
 import com.jayveerraj.musicplayer.metadata.util.merge
 import com.jayveerraj.musicplayer.metadata.util.tryAsyncWith
+import java.util.concurrent.ConcurrentLinkedQueue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
@@ -79,6 +81,13 @@ interface LibraryResult {
     val library: MutableLibrary
 
     /**
+     * Playlist files (such as M3U) found in the music locations while loading. These are not
+     * parsed, use [com.jayveerraj.musicplayer.metadata.playlist.ExternalPlaylistManager] to read
+     * them.
+     */
+    val playlistFiles: List<File>
+
+    /**
      * Clean up expired resources. This should be done as soon as possible after music loading to
      * reduce storage use.
      *
@@ -117,7 +126,8 @@ private class LibraryLoaderImpl(
         var explored = 0
         var loaded = 0
         val exploredChannel = Channel<Explored>(Channel.UNLIMITED)
-        val exploredTask = exploreStep.explore(this, exploredChannel)
+        val playlistFiles = ConcurrentLinkedQueue<File>()
+        val exploredTask = exploreStep.explore(this, exploredChannel, playlistFiles)
         val trackedExploredChannel = Channel<Explored>(Channel.UNLIMITED)
         val trackedExploredTask =
             tryAsyncWith(trackedExploredChannel, Dispatchers.Main) {
@@ -141,12 +151,15 @@ private class LibraryLoaderImpl(
             }
         val library = evaluateStep.evaluate(trackedExtractedChannel)
         merge(exploredTask, extractedTask, trackedExploredTask, trackedExtractedTask).await()
-        LibraryResultImpl(config, library)
+        LibraryResultImpl(config, library, playlistFiles.toList())
     }
 }
 
-private class LibraryResultImpl(private val config: Config, override val library: MutableLibrary) :
-    LibraryResult {
+private class LibraryResultImpl(
+    private val config: Config,
+    override val library: MutableLibrary,
+    override val playlistFiles: List<File>,
+) : LibraryResult {
     override suspend fun cleanup() {
         config.storage.covers.cleanup(library.songs.mapNotNull { it.cover })
     }

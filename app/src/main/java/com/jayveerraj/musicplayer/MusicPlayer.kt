@@ -26,6 +26,7 @@ import androidx.core.graphics.drawable.IconCompat
 import com.jayveerraj.musicplayer.home.HomeSettings
 import com.jayveerraj.musicplayer.image.ImageSettings
 import com.jayveerraj.musicplayer.playback.PlaybackSettings
+import com.jayveerraj.musicplayer.playback.stats.PlayStatsRepository
 import com.jayveerraj.musicplayer.ui.UISettings
 import com.jayveerraj.musicplayer.util.CopyleftNoticeTree
 import dagger.hilt.android.HiltAndroidApp
@@ -39,6 +40,7 @@ class MusicPlayer : Application() {
     @Inject lateinit var playbackSettings: PlaybackSettings
     @Inject lateinit var uiSettings: UISettings
     @Inject lateinit var homeSettings: HomeSettings
+    @Inject lateinit var playStats: PlayStatsRepository
 
     override fun onCreate() {
         super.onCreate()
@@ -57,6 +59,7 @@ class MusicPlayer : Application() {
         playbackSettings.migrate()
         uiSettings.migrate()
         homeSettings.migrate()
+        playStats.attach()
         // Adding static shortcuts in a dynamic manner is better than declaring them
         // manually, as it will properly handle the difference between debug and release
         // MusicPlayer instances.

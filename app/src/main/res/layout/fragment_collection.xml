@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
+    android:transitionGroup="true">
+
+    <com.jayveerraj.musicplayer.ui.CoordinatorAppBarLayout
+        android:id="@+id/collection_appbar"
+        style="@style/Widget.MusicPlayer.AppBarLayout"
+        app:liftOnScroll="true"
+        app:liftOnScrollTargetViewId="@id/collection_recycler">
+
+        <com.jayveerraj.musicplayer.ui.MusicPlayerToolbar
+            android:id="@+id/collection_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:navigationIcon="@drawable/ic_back_24" />
+
+    </com.jayveerraj.musicplayer.ui.CoordinatorAppBarLayout>
+
+    <com.jayveerraj.musicplayer.list.recycler.MusicPlayerRecyclerView
+        android:id="@+id/collection_recycler"
+        style="@style/Widget.MusicPlayer.RecyclerView.Linear"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior"
+        tools:listitem="@layout/item_song" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
