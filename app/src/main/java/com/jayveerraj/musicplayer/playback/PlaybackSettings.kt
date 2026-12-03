@@ -56,6 +56,8 @@ interface PlaybackSettings : Settings<PlaybackSettings.Listener> {
     val rememberPause: Boolean
     /** Whether to always exit when task is removed, even if playing. */
     val exitOnTaskRemoval: Boolean
+    /** Whether to look up lyrics on LRCLIB when a song has no embedded lyrics. */
+    val onlineLyrics: Boolean
 
     interface Listener {
         /** Called when one of the ReplayGain configurations have changed. */
@@ -132,6 +134,9 @@ class PlaybackSettingsImpl @Inject constructor(@ApplicationContext context: Cont
 
     override val exitOnTaskRemoval: Boolean
         get() = sharedPreferences.getBoolean(getString(R.string.set_key_task_exit), false)
+
+    override val onlineLyrics: Boolean
+        get() = sharedPreferences.getBoolean(getString(R.string.set_key_online_lyrics), true)
 
     override fun migrate() {
         // MusicMode was converted to PlaySong in 3.2.0

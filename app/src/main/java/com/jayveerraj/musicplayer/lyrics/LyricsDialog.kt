@@ -37,19 +37,23 @@ import com.google.android.material.color.MaterialColors
 import com.jayveerraj.musicplayer.R
 import com.jayveerraj.musicplayer.databinding.DialogLyricsBinding
 import com.jayveerraj.musicplayer.metadata.Song
-import com.jayveerraj.musicplayer.metadata.metadata.LyricsReader
 import com.jayveerraj.musicplayer.music.resolve
 import com.jayveerraj.musicplayer.music.resolveNames
 import com.jayveerraj.musicplayer.playback.PlaybackViewModel
 import com.jayveerraj.musicplayer.ui.ViewBindingBottomSheetDialogFragment
 import com.jayveerraj.musicplayer.util.collectImmediately
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
-/** Shows the embedded lyrics of the playing song, following playback when they are synced. */
+/**
+ * Shows the lyrics of the playing song (embedded, or from LRCLIB), following playback when they are
+ * synced.
+ */
 @AndroidEntryPoint
 class LyricsDialog : ViewBindingBottomSheetDialogFragment<DialogLyricsBinding>() {
+    @Inject lateinit var lyricsRepository: LyricsRepository
     private val playbackModel: PlaybackViewModel by activityViewModels()
     private val lyricsAdapter = LyricsAdapter { playbackModel.seekTo(it.timeMs / 100) }
     private var loadJob: Job? = null
@@ -104,7 +108,7 @@ class LyricsDialog : ViewBindingBottomSheetDialogFragment<DialogLyricsBinding>()
         loadJob?.cancel()
         loadJob =
             viewLifecycleOwner.lifecycleScope.launch {
-                val lyrics = LyricsReader.read(context.applicationContext, song)?.let(Lyrics::parse)
+                val lyrics = lyricsRepository.load(song)
                 val current = binding ?: return@launch
                 lyricsAdapter.submit(lyrics)
                 current.lyricsEmpty.isVisible = lyricsAdapter.itemCount == 0

@@ -29,6 +29,16 @@
 
     </PreferenceCategory>
 
+    <PreferenceCategory android:title="@string/lbl_lyrics">
+
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="@string/set_key_online_lyrics"
+            app:summary="@string/set_online_lyrics_desc"
+            app:title="@string/set_online_lyrics" />
+
+    </PreferenceCategory>
+
     <PreferenceCategory android:title="@string/set_replay_gain">
 
         <com.jayveerraj.musicplayer.settings.ui.IntListPreference

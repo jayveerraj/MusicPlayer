@@ -8,6 +8,7 @@ A simple, offline-first music player for Android.
 - Synced lyrics from embedded tags
 - Home feed with top songs, playlists, genre mixes and favourite artists
 - Music folders and `.m3u`/`.m3u8` files show up as playlists
+- Optional online synced lyrics from LRCLIB, cached on the device
 
 ## Building
 
