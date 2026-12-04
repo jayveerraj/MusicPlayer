@@ -28,10 +28,8 @@ import com.jayveerraj.musicplayer.image.ImageSettings
 import com.jayveerraj.musicplayer.playback.PlaybackSettings
 import com.jayveerraj.musicplayer.playback.stats.PlayStatsRepository
 import com.jayveerraj.musicplayer.ui.UISettings
-import com.jayveerraj.musicplayer.util.CopyleftNoticeTree
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
-import timber.log.Timber
 
 /** A simple, rational music player for android. */
 @HiltAndroidApp
@@ -44,15 +42,7 @@ class MusicPlayer : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        @Suppress("KotlinConstantConditions")
-        if (
-            BuildConfig.APPLICATION_ID != "com.jayveerraj.musicplayer" &&
-                BuildConfig.APPLICATION_ID != "com.jayveerraj.musicplayer.debug"
-        ) {
-            Timber.plant(CopyleftNoticeTree())
-        } else if (BuildConfig.DEBUG) {
-            Timber.plant(Timber.DebugTree())
-        }
+        // No Timber tree is planted, so the app never writes to the system log.
 
         // Migrate any settings that may have changed in an app update.
         imageSettings.migrate()

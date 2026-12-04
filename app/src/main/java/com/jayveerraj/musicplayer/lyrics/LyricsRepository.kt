@@ -20,7 +20,8 @@ package com.jayveerraj.musicplayer.lyrics
 
 import android.content.Context
 import android.net.Uri
-import com.jayveerraj.musicplayer.BuildConfig
+import android.provider.DocumentsContract
+import androidx.core.content.edit
 import com.jayveerraj.musicplayer.metadata.Song
 import com.jayveerraj.musicplayer.metadata.metadata.LyricsReader
 import com.jayveerraj.musicplayer.metadata.tag.Name
@@ -40,8 +41,8 @@ import org.json.JSONObject
 import timber.log.Timber as L
 
 /**
- * Loads lyrics for a song, preferring embedded lyrics and falling back to LRCLIB (cached on device)
- * when enabled in settings.
+ * Loads lyrics for a song, preferring embedded lyrics, then a .lrc file next to the song, then
+ * LRCLIB (cached on device) when enabled in settings. Also keeps the user's per-song timing fixes.
  */
 @Singleton
 class LyricsRepository
@@ -51,13 +52,69 @@ constructor(
     private val playbackSettings: PlaybackSettings,
 ) {
     private val cacheDir = File(context.filesDir, "lyrics")
+    private val offsets = context.getSharedPreferences(OFFSETS_PREFS, Context.MODE_PRIVATE)
 
+    /**
+     * Loads lyrics from, in order: the song's own tags, a .lrc file next to it, and LRCLIB if the
+     * user turned online lyrics on.
+     */
     suspend fun load(song: Song): Lyrics? {
         LyricsReader.read(context, song)?.let {
             return Lyrics.parse(it)
         }
+        val sidecar = withContext(Dispatchers.IO) { loadSidecar(song) }
+        if (sidecar != null) return Lyrics.parse(sidecar)
         if (!playbackSettings.onlineLyrics) return null
         return withContext(Dispatchers.IO) { loadOnline(song) }?.let(Lyrics::parse)
+    }
+
+    /** The user's timing correction for the song's lyrics, positive to show them earlier. */
+    fun offsetMs(song: Song) = offsets.getLong(song.uid.toString(), 0L)
+
+    fun setOffsetMs(song: Song, offsetMs: Long) {
+        offsets.edit {
+            if (offsetMs == 0L) remove(song.uid.toString())
+            else putLong(song.uid.toString(), offsetMs)
+        }
+    }
+
+    /** Deletes all lyrics downloaded from LRCLIB. */
+    suspend fun clearDownloaded() = withContext(Dispatchers.IO) { cacheDir.deleteRecursively() }
+
+    /**
+     * Reads a .lrc file with the same name as the song from the same folder. This works for folders
+     * picked in the app, since their document IDs are paths (e.g. "primary:Music/Song.mp3").
+     */
+    private fun loadSidecar(song: Song): String? {
+        val uri = song.uri
+        if (!DocumentsContract.isDocumentUri(context, uri) || !DocumentsContract.isTreeUri(uri)) {
+            return null
+        }
+        return try {
+            val documentId = DocumentsContract.getDocumentId(uri)
+            val dot = documentId.lastIndexOf('.')
+            if (dot <= documentId.lastIndexOf('/')) return null
+            val lrcUri =
+                DocumentsContract.buildDocumentUriUsingTree(
+                    uri,
+                    documentId.substring(0, dot) + ".lrc",
+                )
+            context.contentResolver.openInputStream(lrcUri)?.use { stream ->
+                val bytes = ByteArray(MAX_SIDECAR_BYTES)
+                var length = 0
+                while (length < bytes.size) {
+                    val read = stream.read(bytes, length, bytes.size - length)
+                    if (read < 0) break
+                    length += read
+                }
+                String(bytes, 0, length, Charsets.UTF_8).removePrefix("\uFEFF").takeIf {
+                    it.isNotBlank()
+                }
+            }
+        } catch (e: Exception) {
+            // Most songs have no .lrc file next to them.
+            null
+        }
     }
 
     private fun loadOnline(song: Song): String? {
@@ -148,6 +205,9 @@ constructor(
         params.forEach { (k, v) -> builder.appendQueryParameter(k, v) }
         val connection = URL(builder.build().toString()).openConnection() as HttpURLConnection
         try {
+            // Never follow redirects, so a request can't be sent anywhere but LRCLIB over https.
+            connection.instanceFollowRedirects = false
+            connection.useCaches = false
             connection.connectTimeout = TIMEOUT_MS
             connection.readTimeout = TIMEOUT_MS
             connection.setRequestProperty("User-Agent", USER_AGENT)
@@ -173,11 +233,13 @@ constructor(
 
     private companion object {
         const val API_URL = "https://lrclib.net/api"
-        val USER_AGENT =
-            "MusicPlayer/${BuildConfig.VERSION_NAME} (https://github.com/jayveerraj/MusicPlayer)"
+        // LRCLIB asks clients to name themselves, but nothing more specific than the app is sent.
+        const val USER_AGENT = "MusicPlayer"
         const val TIMEOUT_MS = 10_000
         const val MAX_DURATION_DELTA_SEC = 3.0
         const val MISS_TTL_MS = 7L * 24 * 60 * 60 * 1000
+        const val MAX_SIDECAR_BYTES = 512 * 1024
+        const val OFFSETS_PREFS = "lyrics_offsets"
         val UNSAFE_CHARS = Regex("[^A-Za-z0-9._-]")
     }
 }

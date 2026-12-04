@@ -87,7 +87,6 @@
     <string name="lbl_bitrate">Shpejtësia e bitit</string>
     <string name="lbl_shuffle_shortcut_short">Përziej</string>
     <string name="lbl_shuffle_shortcut_long">Përziej të gjitha</string>
-    <string name="lbl_start_playback">Fillo riprodhimin</string>
     <string name="lbl_ok">OK</string>
     <string name="lbl_cancel">Anulo</string>
     <string name="lbl_save">Ruaj</string>
@@ -124,7 +123,6 @@
     <string name="set_ui_desc">Ndryshoni temën dhe ngjyrat e aplikacionit</string>
     <string name="set_theme">Tema</string>
     <string name="set_theme_auto">Automatik</string>
-    <string name="lng_tasker_start">Nis Music Player duke përdorur gjendjen e ruajtur më parë. Nëse nuk ka një gjendje të ruajtur, të gjitha këngët do të luhen në mënyrë të rastësishme. Riprodhimi do të fillojë menjëherë. \n\nKUJDES: Kini kujdes kur kontrolloni këtë shërbim; nëse e mbyllni dhe pastaj përpiqeni ta përdorni përsëri, ka mundësi që aplikacioni të bllokohet.</string>
     <string name="set_root_title">Cilësimet</string>
     <string name="set_ui">Shikoni dhe ndjeni</string>
     <string name="set_theme_day">E ndritshme</string>

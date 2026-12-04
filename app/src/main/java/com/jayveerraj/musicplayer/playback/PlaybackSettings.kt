@@ -24,6 +24,7 @@ import com.jayveerraj.musicplayer.IntegerTable
 import com.jayveerraj.musicplayer.R
 import com.jayveerraj.musicplayer.playback.replaygain.ReplayGainMode
 import com.jayveerraj.musicplayer.playback.replaygain.ReplayGainPreAmp
+import com.jayveerraj.musicplayer.playback.voice.VoiceClarity
 import com.jayveerraj.musicplayer.settings.Settings
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -58,16 +59,28 @@ interface PlaybackSettings : Settings<PlaybackSettings.Listener> {
     val exitOnTaskRemoval: Boolean
     /** Whether to look up lyrics on LRCLIB when a song has no embedded lyrics. */
     val onlineLyrics: Boolean
+    /** How strongly vocals are brought forward, see [VoiceClarity]. */
+    var voiceClarity: VoiceClarity
+    /** The text size step of the lyrics view, from 0 to [LYRICS_TEXT_SIZE_MAX]. */
+    var lyricsTextSize: Int
 
     interface Listener {
         /** Called when one of the ReplayGain configurations have changed. */
         fun onReplayGainSettingsChanged() {}
+
+        /** Called when [voiceClarity] has changed. */
+        fun onVoiceClarityChanged() {}
 
         /** Called when [barAction] has changed. */
         fun onBarActionChanged() {}
 
         /** Called when [pauseOnRepeat] has changed. */
         fun onPauseOnRepeatChanged() {}
+    }
+
+    companion object {
+        const val LYRICS_TEXT_SIZE_DEFAULT = 2
+        const val LYRICS_TEXT_SIZE_MAX = 5
     }
 }
 
@@ -136,7 +149,35 @@ class PlaybackSettingsImpl @Inject constructor(@ApplicationContext context: Cont
         get() = sharedPreferences.getBoolean(getString(R.string.set_key_task_exit), false)
 
     override val onlineLyrics: Boolean
-        get() = sharedPreferences.getBoolean(getString(R.string.set_key_online_lyrics), true)
+        get() = sharedPreferences.getBoolean(getString(R.string.set_key_online_lyrics), false)
+
+    override var voiceClarity: VoiceClarity
+        get() =
+            VoiceClarity.fromIntCode(
+                sharedPreferences.getInt(getString(R.string.set_key_voice_clarity), Int.MIN_VALUE),
+            ) ?: VoiceClarity.OFF
+        set(value) {
+            sharedPreferences.edit {
+                putInt(getString(R.string.set_key_voice_clarity), value.intCode)
+            }
+        }
+
+    override var lyricsTextSize: Int
+        get() =
+            sharedPreferences
+                .getInt(
+                    getString(R.string.set_key_lyrics_text_size),
+                    PlaybackSettings.LYRICS_TEXT_SIZE_DEFAULT,
+                )
+                .coerceIn(0, PlaybackSettings.LYRICS_TEXT_SIZE_MAX)
+        set(value) {
+            sharedPreferences.edit {
+                putInt(
+                    getString(R.string.set_key_lyrics_text_size),
+                    value.coerceIn(0, PlaybackSettings.LYRICS_TEXT_SIZE_MAX),
+                )
+            }
+        }
 
     override fun migrate() {
         // MusicMode was converted to PlaySong in 3.2.0
@@ -202,6 +243,7 @@ class PlaybackSettingsImpl @Inject constructor(@ApplicationContext context: Cont
                 L.d("Dispatching pause on repeat change")
                 listener.onPauseOnRepeatChanged()
             }
+            getString(R.string.set_key_voice_clarity) -> listener.onVoiceClarityChanged()
         }
     }
 

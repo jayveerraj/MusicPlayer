@@ -61,8 +61,6 @@ object IntegerTable {
     const val REQUEST_CODE = 0xA0C0
     /** Activity MusicPlayerService Start ID */
     const val START_ID_ACTIVITY = 0xA050
-    /** Tasker MusicPlayerService Start ID */
-    const val START_ID_TASKER = 0xA051
     /** MediaButtonReceiver MusicPlayerService Start ID */
     const val START_ID_MEDIA_BUTTON = 0xA052
     /** RepeatMode.NONE */
@@ -151,4 +149,10 @@ object IntegerTable {
     const val FILTER_MODE_INCLUDE = 0xA129
     /** LocationMode.FileSystem */
     const val FILTER_MODE_EXCLUDE = 0xA12A
+    /** VoiceClarity.OFF */
+    const val VOICE_CLARITY_OFF = 0xA130
+    /** VoiceClarity.LIGHT */
+    const val VOICE_CLARITY_LIGHT = 0xA131
+    /** VoiceClarity.STRONG */
+    const val VOICE_CLARITY_STRONG = 0xA132
 }

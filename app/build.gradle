@@ -15,7 +15,7 @@ android {
     namespace "com.jayveerraj.musicplayer"
 
     defaultConfig {
-        applicationId namespace
+        applicationId "com.jayveerraj.musicplayer"
         versionName "4.1.5"
         versionCode 75
 
@@ -40,16 +40,26 @@ android {
         }
     }
 
-    buildTypes {
-        debug {
-            applicationIdSuffix ".debug"
-            versionNameSuffix "-DEBUG"
+    signingConfigs {
+        // The release key only exists as a GitHub Actions secret, never in the repository.
+        def keystore = System.getenv("MUSICPLAYER_KEYSTORE_FILE")
+        if (keystore != null) {
+            release {
+                storeFile file(keystore)
+                storeType "pkcs12"
+                storePassword System.getenv("MUSICPLAYER_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("MUSICPLAYER_KEY_ALIAS")
+                keyPassword System.getenv("MUSICPLAYER_KEYSTORE_PASSWORD")
+            }
         }
+    }
 
+    buildTypes {
         release {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+            signingConfig signingConfigs.findByName("release")
 
             dependenciesInfo {
                 includeInApk = false
@@ -171,14 +181,11 @@ dependencies {
     implementation "com.google.dagger:hilt-android:$hilt_version"
     ksp "com.google.dagger:hilt-android-compiler:$hilt_version"
 
-    // Logging
+    // Logging: no tree is ever planted and R8 strips the calls, so nothing is logged.
     implementation 'com.jakewharton.timber:timber:5.0.1'
 
     // Speed dial
     implementation "com.leinardi.android:speed-dial:3.3.0"
-
-    // Tasker integration
-    implementation 'com.joaomgcd:taskerpluginlibrary:0.4.10'
 
     // Fuzzy search
     implementation 'org.apache.commons:commons-text:1.15.0'

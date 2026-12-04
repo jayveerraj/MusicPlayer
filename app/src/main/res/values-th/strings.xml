@@ -90,7 +90,6 @@
     <string name="lbl_replaygain_album">การปรับระดับเสียงอัลบั้มด้วย ReplayGain</string>
     <string name="lbl_shuffle_shortcut_short">สุ่มเล่น</string>
     <string name="lbl_shuffle_shortcut_long">สุ่มเล่นทั้งหมด</string>
-    <string name="lbl_start_playback">เริ่มเล่น</string>
     <string name="lbl_ok">โอเค</string>
     <string name="lbl_cancel">ยกเลิก</string>
     <string name="lbl_save">บันทึก</string>

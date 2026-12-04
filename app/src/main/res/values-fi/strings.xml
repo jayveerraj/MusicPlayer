@@ -268,7 +268,6 @@
     <string name="desc_selection_image">Valintakuva</string>
     <string name="set_replay_gain_mode_off">Pois</string>
     <string name="set_bar_action">Mukautettu toistopalkin toiminto</string>
-    <string name="lbl_start_playback">Aloita toisto</string>
     <string name="lbl_mixtapes">Mixtapet</string>
     <string name="lbl_mixtape">Mixtape</string>
     <string name="set_hide_collaborators_desc">Näytä vain esittäjät, jotka on suoraan osoitettu jonkin albumin tekijäksi (toimii parhaiten hyvin tagatuissa kirjastoissa)</string>
@@ -288,7 +287,6 @@
     <string name="set_separators_desc">Valitse merkit, jotka erottavat tagiarvot toisistaan</string>
     <string name="set_pre_amp_warning">Varoitus: Esivahvistuksen asettaminen korkeaan positiiviseen arvoon saattaa johtaa säröilyyn joissain kappaleissa.</string>
     <string name="lbl_more">Lisää</string>
-    <string name="lng_tasker_start">Käynnistää Music Player käyttämällä aiemmin tallennettua tilaa. Jos tallennettua tilaa ei ole saatavilla, kaikki kappaleet sekoitetaan. Toisto alkaa välittömästi.\n\nVaroitus: Ole varovainen tämän palvelun hallinnassa. Jos suljet sen ja yrität sitten käyttää sitä uudelleen, sovellus todennäköisesti kaatuu.</string>
     <string name="set_pre_amp_without">Säätö ilman tunnisteita</string>
     <string name="set_pre_amp_desc">Esivahvistinta käytetään olemassa olevaan säätöön toiston aikana</string>
     <string name="set_pre_amp_with">Säätö tunnisteilla</string>

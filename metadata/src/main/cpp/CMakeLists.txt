@@ -67,5 +67,4 @@ target_link_options(${CMAKE_PROJECT_NAME}
 target_link_libraries(${CMAKE_PROJECT_NAME}
         # List libraries link to the target library
         PRIVATE android
-        PRIVATE log
         PRIVATE taglib)

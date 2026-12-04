@@ -135,11 +135,6 @@ private constructor(
         val action =
             when (startId) {
                 IntegerTable.START_ID_ACTIVITY -> null
-                IntegerTable.START_ID_TASKER ->
-                    DeferredPlayback.RestoreState(
-                        play = true,
-                        fallback = DeferredPlayback.ShuffleAll,
-                    )
                 IntegerTable.START_ID_MEDIA_BUTTON -> {
                     if (!sessionHolder.tryMediaButtonIntent(intent)) {
                         // Malformed intent, need to restore state immediately

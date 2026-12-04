@@ -89,7 +89,6 @@
     <string name="lbl_sample_rate">Vzorkovacia frekvencia</string>
     <string name="lbl_shuffle_shortcut_short">Náhodne</string>
     <string name="lbl_shuffle_shortcut_long">Všetko náhodne</string>
-    <string name="lbl_start_playback">Spustiť prehrávanie</string>
     <string name="lbl_ok">OK</string>
     <string name="lbl_cancel">Zrušiť</string>
     <string name="lbl_save">Uložiť</string>

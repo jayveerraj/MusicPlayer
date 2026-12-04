@@ -89,7 +89,6 @@
     <string name="lbl_sample_rate">Samplingsfrekvens</string>
     <string name="lbl_shuffle_shortcut_short">Bland</string>
     <string name="lbl_shuffle_shortcut_long">Bland alle</string>
-    <string name="lbl_start_playback">Begynd afspilning</string>
     <string name="lbl_ok">OK</string>
     <string name="lbl_cancel">Annuller</string>
     <string name="lbl_save">Gem</string>

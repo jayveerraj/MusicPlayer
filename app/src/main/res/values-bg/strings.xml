@@ -289,8 +289,6 @@
     <string name="cdc_aac">Advanced Audio Coding (AAC)</string>
     <string name="fmt_sample_rate">%d Hz</string>
     <string name="def_genre">Неизвестен жанр</string>
-    <string name="lng_tasker_start">Стартирай Music Player, използвайки предварително запазеното състояние. Ако няма налично запазено състояние, всички песни ще бъдат разбъркани. Възпроизвеждането ще започне веднага. \n \nПРЕДУПРЕЖДЕНИЕ: Бъдете внимателни, когато контролирате тази услуга, ако я затворите и след това опитате да я използвате отново, вероятно ще сринете приложението.</string>
-    <string name="lbl_start_playback">Стартирай възпроизвеждане</string>
     <string name="lbl_more">Още</string>
     <string name="cnt_mp4">MPEG-4, съдържащ %s</string>
     <string name="lng_empty_songs">Вашите песни ще се показват тук.</string>

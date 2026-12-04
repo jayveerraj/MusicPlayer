@@ -42,6 +42,8 @@
     <string name="set_key_repeat_pause" translatable="false">KEY_LOOP_PAUSE</string>
     <string name="set_key_remember_pause" translatable="false">musicplayer_remember_pause</string>
     <string name="set_key_online_lyrics" translatable="false">musicplayer_online_lyrics</string>
+    <string name="set_key_voice_clarity" translatable="false">musicplayer_voice_clarity</string>
+    <string name="set_key_lyrics_text_size" translatable="false">musicplayer_lyrics_text_size</string>
 
     <string name="set_key_home_tabs" translatable="false">musicplayer_home_tabs</string>
     <string name="set_key_hide_collaborators" translatable="false">musicplayer_hide_collaborators</string>
@@ -160,6 +162,18 @@
         <item>@integer/replay_gain_dynamic</item>
     </integer-array>
 
+    <string-array name="entries_voice_clarity">
+        <item>@string/set_voice_clarity_off</item>
+        <item>@string/set_voice_clarity_light</item>
+        <item>@string/set_voice_clarity_strong</item>
+    </string-array>
+
+    <integer-array name="values_voice_clarity">
+        <item>@integer/voice_clarity_off</item>
+        <item>@integer/voice_clarity_light</item>
+        <item>@integer/voice_clarity_strong</item>
+    </integer-array>
+
     <integer name="theme_auto">-1</integer>
     <integer name="theme_light">1</integer>
     <integer name="theme_dark">2</integer>
@@ -175,6 +189,10 @@
     <integer name="replay_gain_track">0xA111</integer>
     <integer name="replay_gain_album">0xA112</integer>
     <integer name="replay_gain_dynamic">0xA113</integer>
+
+    <integer name="voice_clarity_off">0xA130</integer>
+    <integer name="voice_clarity_light">0xA131</integer>
+    <integer name="voice_clarity_strong">0xA132</integer>
 
     <integer name="action_mode_next">0xA119</integer>
     <integer name="action_mode_repeat">0xA11A</integer>

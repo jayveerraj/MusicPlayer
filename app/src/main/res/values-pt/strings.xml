@@ -293,8 +293,6 @@
     <string name="fmt_selected">%d selecionado</string>
     <string name="fmt_lib_total_duration">Duração total: %s</string>
     <string name="lbl_more">Mais</string>
-    <string name="lbl_start_playback">Iniciar a reprodução</string>
-    <string name="lng_tasker_start">Inicia o Music Player usando o estado salvo anteriormente. Se nenhum estado salvo estiver disponível, todas as músicas serão embaralhadas. A reprodução começará imediatamente.\n\nAVISO: Tenha cuidado ao controlar este serviço, se você fechá-lo e tentar usá-lo novamente, provavelmente irá travar o aplicativo.</string>
     <string name="lng_empty_artists">Os seus artistas aparecerão aqui.</string>
     <string name="def_album">Álbum desconhecido</string>
     <string name="lng_empty_songs">As suas músicas aparecerão aqui.</string>

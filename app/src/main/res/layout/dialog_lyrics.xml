@@ -29,6 +29,90 @@
         android:textColor="?android:attr/textColorSecondary"
         tools:text="Artist" />
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_small"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/spacing_medium">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/lyrics_smaller"
+            style="@style/Widget.MusicPlayer.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/lbl_lyrics_smaller"
+            android:minWidth="0dp"
+            android:text="A−"
+            android:textSize="14sp"
+            android:tooltipText="@string/lbl_lyrics_smaller"
+            tools:ignore="HardcodedText" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/lyrics_larger"
+            style="@style/Widget.MusicPlayer.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/lbl_lyrics_larger"
+            android:minWidth="0dp"
+            android:text="A+"
+            android:textSize="18sp"
+            android:tooltipText="@string/lbl_lyrics_larger"
+            tools:ignore="HardcodedText" />
+
+        <LinearLayout
+            android:id="@+id/lyrics_offset_controls"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_small"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/lyrics_later"
+                style="@style/Widget.MusicPlayer.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/lbl_lyrics_later"
+                android:minWidth="0dp"
+                android:text="−"
+                android:tooltipText="@string/lbl_lyrics_later"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/lyrics_offset"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="48dp"
+                android:gravity="center"
+                android:textAppearance="?attr/textAppearanceLabelLarge"
+                tools:text="+0.0 s" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/lyrics_earlier"
+                style="@style/Widget.MusicPlayer.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/lbl_lyrics_earlier"
+                android:minWidth="0dp"
+                android:text="+"
+                android:tooltipText="@string/lbl_lyrics_earlier"
+                tools:ignore="HardcodedText" />
+
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/lyrics_voice"
+            style="@style/Widget.MusicPlayer.Button.TonalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_small"
+            android:tooltipText="@string/set_voice_clarity_desc"
+            tools:text="Voice: Off" />
+
+    </LinearLayout>
+
     <FrameLayout
         android:id="@+id/lyrics_content"
         android:layout_width="match_parent"

@@ -301,9 +301,7 @@
     <string name="lbl_more">Daha fazla</string>
     <string name="lng_empty_artists">Sanatçılarınız burada gösterilecek.</string>
     <string name="lng_empty_songs">Şarkılarınız burada gösterilecek.</string>
-    <string name="lbl_start_playback">Çalmayı başlat</string>
     <string name="lbl_windows_paths">Windows uyumlu yollar kullan</string>
-    <string name="lng_tasker_start">Music Player\'yu önceden kaydedilen durumla başlatır. Eğer kayıtlı bir durum yoksa bütün şarkılar hemen karışık olarak çalmaya başlanacak.\n\nUYARI: Bu servisi kullanırken dikkatli olun. Kapatırsanız ve sonra tekrar kullanmaya çalışırsanız muhtemelen uygulamayı çökertirsiniz.</string>
     <string name="set_cover_mode_save_space">Az alan kullan</string>
     <string name="cnt_mp4">MPEG-4 %s içeriyor</string>
     <string name="cdc_alac">Apple Kayıpsız Ses Kodeği (ALAC)</string>

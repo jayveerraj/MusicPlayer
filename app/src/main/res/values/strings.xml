@@ -122,6 +122,21 @@
     <string name="lbl_lyrics">Lyrics</string>
     <string name="lbl_folders">Folders</string>
     <string name="lng_no_lyrics">No lyrics found</string>
+    <string name="lbl_lyrics_smaller">Smaller lyrics</string>
+    <string name="lbl_lyrics_larger">Larger lyrics</string>
+    <string name="lbl_lyrics_earlier">Show lyrics earlier</string>
+    <string name="lbl_lyrics_later">Show lyrics later</string>
+    <!-- Lyrics timing offset, e.g. "+0.5 s" -->
+    <string name="fmt_lyrics_offset">%s s</string>
+    <!-- Voice clarity level in the lyrics view, e.g. "Voice: Light" -->
+    <string name="fmt_voice_clarity">Voice: %s</string>
+    <string name="lbl_privacy">Privacy</string>
+    <string name="lng_privacy_no_tracking">No ads, analytics, tracking or crash reports, and nothing is written to the system log</string>
+    <string name="lng_privacy_on_device">Your library, playlists and listening history stay on this device and are never backed up</string>
+    <string name="lng_privacy_permissions">Only asks for access to your music and to show the playback notification</string>
+    <string name="lng_privacy_lyrics">Online lyrics are off unless you turn them on. Then only the title, artist, album and length of a song without lyrics are sent to lrclib.net.</string>
+    <string name="lbl_clear_lyrics_cache">Clear downloaded lyrics</string>
+    <string name="lng_lyrics_cache_cleared">Downloaded lyrics cleared</string>
     <string name="lbl_play">Play</string>
     <string name="lbl_shuffle">Shuffle</string>
     <string name="lbl_home">Home</string>
@@ -167,7 +182,6 @@
     <string name="lbl_shuffle_shortcut_short">Shuffle</string>
     <!-- Limit to 25 characters -->
     <string name="lbl_shuffle_shortcut_long">Shuffle all</string>
-    <string name="lbl_start_playback">Start playback</string>
 
     <string name="lbl_ok">OK</string>
     <string name="lbl_cancel">Cancel</string>
@@ -214,10 +228,6 @@
     <string name="lng_playlist_added">Added to playlist</string>
     <!-- As in music library -->
     <string name="lng_search_library">Search your library…</string>
-    <string name="lng_tasker_start">
-        Starts Music Player using the previously saved state. If no saved state is available, all songs will be shuffled. Playback will start immediately.
-        \n\nWARNING: Be careful controlling this service, if you close it and then try to use it again, you will probably crash the app.
-    </string>
     <string name="lng_empty_songs">Your songs will show up here.</string>
     <string name="lng_empty_albums">Your albums will show up here.</string>
     <string name="lng_empty_artists">Your artists will show up here.</string>
@@ -315,7 +325,12 @@
     <string name="set_remember_pause">Remember pause</string>
     <string name="set_remember_pause_desc">Remain playing/paused when skipping or editing queue</string>
     <string name="set_online_lyrics">Online lyrics</string>
-    <string name="set_online_lyrics_desc">Find synced lyrics on LRCLIB when a song has none and save them on this device</string>
+    <string name="set_online_lyrics_desc">When a song has no lyrics, send its title, artist, album and length to lrclib.net. Found lyrics are saved on this device.</string>
+    <string name="set_voice_clarity">Voice clarity</string>
+    <string name="set_voice_clarity_desc">Bring vocals forward so lyrics and speech are easier to follow</string>
+    <string name="set_voice_clarity_off">Off</string>
+    <string name="set_voice_clarity_light">Light</string>
+    <string name="set_voice_clarity_strong">Strong</string>
     <string name="set_replay_gain">Volume normalization</string>
     <string name="set_replay_gain_mode">ReplayGain strategy</string>
     <string name="set_replay_gain_mode_off">Off</string>

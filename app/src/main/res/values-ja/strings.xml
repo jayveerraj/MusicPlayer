@@ -260,7 +260,6 @@
     <string name="def_album_count">アルバムがありません</string>
     <string name="lbl_import_playlist">プレイリストをインポート</string>
     <string name="lbl_path">パス</string>
-    <string name="lbl_start_playback">再生開始</string>
     <string name="lbl_error_info">エラー情報</string>
     <string name="lbl_copied">コピーしました</string>
     <string name="lbl_path_style">パススタイル</string>
@@ -298,7 +297,6 @@
     <string name="set_cover_mode_save_space">スペースの節約</string>
     <string name="cdc_alac">アップルロスレスオーディオコーデック（ALAC）</string>
     <string name="lbl_more">さらに</string>
-    <string name="lng_tasker_start">事前に保存した状態でMusic Playerを起動します。保存状態がない場合は、すべての曲がシャッフルされます。再生はすぐに開始されます\n\n警告: このサービスの操作には注意してください。このサービスを終了してから再度使用しようとすると、アプリがクラッシュする可能性があります</string>
     <string name="lbl_sort_mode">並べ替える</string>
     <string name="lbl_path_style_absolute">絶対的</string>
     <string name="lbl_path_style_relative">相対的</string>

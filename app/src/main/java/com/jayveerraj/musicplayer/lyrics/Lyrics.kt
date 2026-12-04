@@ -28,13 +28,21 @@ sealed interface Lyrics {
     companion object {
         private val TIMESTAMP = Regex("""^\[(\d{1,3}):(\d{1,2})(?:[.:](\d{1,3}))?]""")
         private val ID_TAG = Regex("""^\[[a-zA-Z#]+:.*]$""")
+        private val OFFSET_TAG = Regex("""^\[offset:\s*([+-]?\d+)\s*]$""", RegexOption.IGNORE_CASE)
 
         /** Parses LRC-formatted lyrics, falling back to plain text if no timestamps exist. */
         fun parse(raw: String): Lyrics {
             val synced = mutableListOf<Line>()
             val plain = mutableListOf<String>()
-            for (rawLine in raw.lineSequence()) {
+            // A positive [offset:] makes the lyrics appear sooner.
+            var offsetMs = 0L
+            for (rawLine in raw.removePrefix("\uFEFF").lineSequence()) {
                 var rest = rawLine.trim()
+                val offsetMatch = OFFSET_TAG.find(rest)
+                if (offsetMatch != null) {
+                    offsetMs = offsetMatch.groupValues[1].toLongOrNull() ?: 0L
+                    continue
+                }
                 val times = mutableListOf<Long>()
                 while (true) {
                     val match = TIMESTAMP.find(rest) ?: break
@@ -50,7 +58,11 @@ sealed interface Lyrics {
                 }
             }
             return if (synced.isNotEmpty()) {
-                Synced(synced.sortedBy { it.timeMs })
+                Synced(
+                    synced
+                        .map { it.copy(timeMs = (it.timeMs - offsetMs).coerceAtLeast(0)) }
+                        .sortedBy { it.timeMs },
+                )
             } else {
                 Plain(plain.dropWhile { it.isEmpty() }.dropLastWhile { it.isEmpty() })
             }

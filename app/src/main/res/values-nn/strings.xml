@@ -14,7 +14,6 @@
     <string name="lbl_copied">Kopiert</string>
     <string name="lbl_shuffle_shortcut_long">Blanda alle</string>
     <string name="lbl_ok">OK</string>
-    <string name="lbl_start_playback">Byrja avspeling</string>
     <string name="lbl_path_style_absolute">Absolutt</string>
     <string name="lbl_save">Lagra</string>
     <string name="lbl_code">Kjeldekode</string>
@@ -216,7 +215,6 @@
     </plurals>
     <string name="lng_indexing">Lader inn musikksamlinga di…</string>
     <string name="lng_playlist_created">Speleliste oppretta</string>
-    <string name="lng_tasker_start">Startar Music Player med den førre lagra tilstanden. Dersom ingen lagra tilstand er tilgjengeleg, skal alle songar blandast. Avspeling byrjar med éin gong.\n\nVARING: Ver varsam med å styra denne tenesta; om du lèt henne atter og så prøver å nøyta henne atter, skal det nok få appen til å krasja.</string>
     <string name="set_root_title">Innstillingar</string>
     <string name="set_ui_desc">Brigd drakta og programfargane</string>
     <string name="set_theme_day">Ljos</string>

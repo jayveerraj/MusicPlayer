@@ -295,8 +295,6 @@
     <string name="set_remember_pause">Prisiminti pauzę</string>
     <string name="set_remember_pause_desc">Išlaikyti leidžiamą / pristabdymą praleidžiant arba redaguojant eilę.</string>
     <string name="set_replay_gain_mode_off">Išjungta</string>
-    <string name="lng_tasker_start">Paleidžia „Music Player“ naudojant anksčiau išsaugotą būseną. Jei nėra išsaugotos būsenos, visos dainos bus išmaišytos. Įrašo perklausa bus pradėta iš karto. \n \nĮSPĖJIMAS: būkite atsargūs valdydami šią paslaugą, jei ją užversite ir vėl bandysite naudoti, tikriausiai sutriks programa.</string>
-    <string name="lbl_start_playback">Pradėti įrašo perklausą</string>
     <string name="lbl_more">Daugiau</string>
     <string name="cnt_mp4">MPEG-4, turintis kodeką %s</string>
     <string name="def_album">Nežinomas albumas</string>

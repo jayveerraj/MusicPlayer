@@ -91,7 +91,6 @@
     <string name="lbl_replaygain_album">Penyesuaian album ReplayGain</string>
     <string name="lbl_shuffle_shortcut_short">Rawak</string>
     <string name="lbl_shuffle_shortcut_long">Rawakkan semua</string>
-    <string name="lbl_start_playback">Mulakan main balik</string>
     <string name="lbl_ok">Ok</string>
     <string name="lbl_cancel">Batal</string>
     <string name="lbl_save">Simpan</string>
@@ -122,7 +121,6 @@
     <string name="lng_playlist_deleted">Senarai main dipadam</string>
     <string name="lng_playlist_added">Ditambah ke senarai main</string>
     <string name="lng_search_library">Cari pustaka anda…</string>
-    <string name="lng_tasker_start">Memulakan Music Player menggunakan keadaan yang disimpan sebelum ini. Jika tiada keadaan yang disimpan, semua lagu akan dimainkan secara rawak. Main balik akan bermula serta-merta.\n\nAMARAN: Berhati-hati mengawal perkhidmatan ini, jika anda menutupnya dan cuba menggunakannya semula, anda mungkin akan menyebabkan apl ini ranap.</string>
     <string name="lng_empty_songs">Lagu anda akan ditunjukkan di sini.</string>
     <string name="lng_empty_albums">Album anda akan ditunjukkan di sini.</string>
     <string name="lng_empty_artists">Artis anda akan ditunjukkan di sini.</string>

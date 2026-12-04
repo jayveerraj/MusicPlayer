@@ -18,7 +18,6 @@
  
 package com.jayveerraj.musicplayer.metadata.metadata
 
-import android.util.Log
 import com.jayveerraj.musicplayer.metadata.fs.File
 import java.io.FileInputStream
 import java.nio.ByteBuffer
@@ -32,7 +31,6 @@ internal class NativeInputStream(private val deviceFile: File, fis: FileInputStr
         try {
             return channel.read(buf)
         } catch (e: Exception) {
-            Log.d("NativeInputStream", "Error reading block", e)
             return -2
         }
     }
@@ -46,7 +44,6 @@ internal class NativeInputStream(private val deviceFile: File, fis: FileInputStr
             channel.position(offset)
             return true
         } catch (e: Exception) {
-            Log.d("NativeInputStream", "Error seeking from beginning", e)
             return false
         }
     }
@@ -56,7 +53,6 @@ internal class NativeInputStream(private val deviceFile: File, fis: FileInputStr
             channel.position(channel.position() + offset)
             return true
         } catch (e: Exception) {
-            Log.d("NativeInputStream", "Error seeking from current", e)
             return false
         }
     }
@@ -66,7 +62,6 @@ internal class NativeInputStream(private val deviceFile: File, fis: FileInputStr
             channel.position(channel.size() + offset)
             return true
         } catch (e: Exception) {
-            Log.d("NativeInputStream", "Error seeking from end", e)
             return false
         }
     }
@@ -75,7 +70,6 @@ internal class NativeInputStream(private val deviceFile: File, fis: FileInputStr
         try {
             channel.position()
         } catch (e: Exception) {
-            Log.d("NativeInputStream", "Error getting position", e)
             Long.MIN_VALUE
         }
 
@@ -83,7 +77,6 @@ internal class NativeInputStream(private val deviceFile: File, fis: FileInputStr
         try {
             channel.size()
         } catch (e: Exception) {
-            Log.d("NativeInputStream", "Error getting length", e)
             Long.MIN_VALUE
         }
 

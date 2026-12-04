@@ -28,6 +28,7 @@ import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.decoder.ffmpeg.FfmpegAudioRenderer
 import androidx.media3.exoplayer.BaseRenderer
@@ -53,6 +54,7 @@ import com.jayveerraj.musicplayer.playback.state.RawQueue
 import com.jayveerraj.musicplayer.playback.state.RepeatMode
 import com.jayveerraj.musicplayer.playback.state.ShuffleMode
 import com.jayveerraj.musicplayer.playback.state.StateAck
+import com.jayveerraj.musicplayer.playback.voice.VoiceClarityAudioProcessor
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlin.math.abs
@@ -75,6 +77,7 @@ class ExoPlaybackStateHolder(
     private val playbackSettings: PlaybackSettings,
     private val commandFactory: PlaybackCommand.Factory,
     private val replayGainProcessor: ReplayGainAudioProcessor,
+    private val voiceClarityProcessor: VoiceClarityAudioProcessor,
     private val musicRepository: MusicRepository,
     private val imageSettings: ImageSettings,
 ) :
@@ -97,6 +100,7 @@ class ExoPlaybackStateHolder(
         musicRepository.addUpdateListener(this)
         player.addListener(this)
         replayGainProcessor.attach()
+        voiceClarityProcessor.attach()
         playbackSettings.registerListener(this)
         imageSettings.registerListener(this)
     }
@@ -107,6 +111,7 @@ class ExoPlaybackStateHolder(
         musicRepository.removeUpdateListener(this)
         player.removeListener(this)
         replayGainProcessor.release()
+        voiceClarityProcessor.release()
         imageSettings.unregisterListener(this)
         playbackSettings.unregisterListener(this)
         player.release()
@@ -652,6 +657,7 @@ class ExoPlaybackStateHolder(
         private val commandFactory: PlaybackCommand.Factory,
         private val mediaSourceFactory: MediaSource.Factory,
         private val replayGainProcessor: ReplayGainAudioProcessor,
+        private val voiceClarityProcessor: VoiceClarityAudioProcessor,
         private val musicRepository: MusicRepository,
         private val imageSettings: ImageSettings,
     ) {
@@ -660,14 +666,21 @@ class ExoPlaybackStateHolder(
             // battery/apk size/cache size]
             val audioRenderer = RenderersFactory { handler, _, audioListener, _, _ ->
                 arrayOf<BaseRenderer>(
-                    FfmpegAudioRenderer(handler, audioListener, replayGainProcessor),
+                    FfmpegAudioRenderer(
+                        handler,
+                        audioListener,
+                        replayGainProcessor,
+                        voiceClarityProcessor,
+                    ),
                     MediaCodecAudioRenderer(
                         context,
                         MediaCodecSelector.DEFAULT,
                         handler,
                         audioListener,
                         DefaultAudioSink.Builder(context)
-                            .setAudioProcessors(arrayOf(replayGainProcessor))
+                            .setAudioProcessors(
+                                arrayOf<AudioProcessor>(replayGainProcessor, voiceClarityProcessor),
+                            )
                             .build(),
                     ),
                 )
@@ -696,6 +709,7 @@ class ExoPlaybackStateHolder(
                 playbackSettings,
                 commandFactory,
                 replayGainProcessor,
+                voiceClarityProcessor,
                 musicRepository,
                 imageSettings,
             )

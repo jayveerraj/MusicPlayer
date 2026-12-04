@@ -24,10 +24,12 @@ import android.content.ContentValues
 import android.content.UriMatcher
 import android.database.Cursor
 import android.net.Uri
+import android.os.Binder
 import android.os.ParcelFileDescriptor
 import com.jayveerraj.musicplayer.BuildConfig
 import com.jayveerraj.musicplayer.image.covers.SettingCovers
 import com.jayveerraj.musicplayer.metadata.covers.CoverResult
+import com.jayveerraj.musicplayer.util.TrustedCallers
 import kotlinx.coroutines.runBlocking
 
 class CoverProvider : ContentProvider() {
@@ -37,9 +39,14 @@ class CoverProvider : ContentProvider() {
         if (mode != "r" || uriMatcher.match(uri) != 1) {
             return null
         }
+        val context = requireNotNull(context)
+        // Covers are only handed to the same apps that may browse the library.
+        if (!TrustedCallers.isTrusted(context, Binder.getCallingUid())) {
+            throw SecurityException("Not allowed to read covers")
+        }
         val id = uri.lastPathSegment ?: return null
         return runBlocking {
-            when (val result = SettingCovers.immutable(requireNotNull(context)).obtain(id)) {
+            when (val result = SettingCovers.immutable(context).obtain(id)) {
                 is CoverResult.Hit -> result.cover.fd()
                 else -> null
             }

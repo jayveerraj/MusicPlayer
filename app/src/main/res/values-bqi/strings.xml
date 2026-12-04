@@ -65,7 +65,6 @@
     <string name="lbl_sample_rate">نرخ نمووه بورداری</string>
     <string name="lbl_replaygain_track">سامووݩ آرنگ ReplayGain</string>
     <string name="lbl_replaygain_album">سامووݩ آلبوم ReplayGain</string>
-    <string name="lbl_start_playback">ناهاڌن پا پشک</string>
     <string name="lbl_ok">خا</string>
     <string name="lbl_cancel">رڌ کردن</string>
     <string name="lbl_save">زفت کردن</string>

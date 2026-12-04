@@ -23,24 +23,30 @@ import android.text.format.Formatter
 import android.view.LayoutInflater
 import androidx.core.view.updatePadding
 import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.transition.MaterialFadeThrough
 import com.jayveerraj.musicplayer.BuildConfig
 import com.jayveerraj.musicplayer.R
 import com.jayveerraj.musicplayer.databinding.FragmentAboutBinding
+import com.jayveerraj.musicplayer.lyrics.LyricsRepository
 import com.jayveerraj.musicplayer.music.MusicViewModel
 import com.jayveerraj.musicplayer.playback.formatDurationMs
 import com.jayveerraj.musicplayer.ui.ViewBindingFragment
 import com.jayveerraj.musicplayer.util.collectImmediately
 import com.jayveerraj.musicplayer.util.openInBrowser
+import com.jayveerraj.musicplayer.util.showToast
 import com.jayveerraj.musicplayer.util.systemBarInsetsCompat
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
+import kotlinx.coroutines.launch
 
 /**
  * A [ViewBindingFragment] that displays information about the app and the current music library.
  */
 @AndroidEntryPoint
 class AboutFragment : ViewBindingFragment<FragmentAboutBinding>() {
+    @Inject lateinit var lyricsRepository: LyricsRepository
     private val musicModel: MusicViewModel by activityViewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -63,6 +69,12 @@ class AboutFragment : ViewBindingFragment<FragmentAboutBinding>() {
         binding.aboutVersion.text = BuildConfig.VERSION_NAME
         binding.aboutCode.setOnClickListener { requireContext().openInBrowser(LINK_SOURCE) }
         binding.aboutLicenses.setOnClickListener { requireContext().openInBrowser(LINK_LICENSES) }
+        binding.aboutClearLyrics.setOnClickListener {
+            viewLifecycleOwner.lifecycleScope.launch {
+                lyricsRepository.clearDownloaded()
+                context?.showToast(R.string.lng_lyrics_cache_cleared)
+            }
+        }
 
         // VIEWMODEL SETUP
         collectImmediately(musicModel.statistics, ::updateStatistics)

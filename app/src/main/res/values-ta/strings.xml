@@ -128,7 +128,6 @@
     <string name="lbl_replaygain_album">ReplayGain ஆல்பம் சரிசெய்தல்</string>
     <string name="lbl_shuffle_shortcut_short">கலக்கு</string>
     <string name="lbl_shuffle_shortcut_long">அனைத்தையும் மாற்றவும்</string>
-    <string name="lbl_start_playback">பிளேபேக்கைத் தொடங்குங்கள்</string>
     <string name="lbl_ok">சரி</string>
     <string name="lbl_cancel">ரத்துசெய்</string>
     <string name="lbl_save">சேமி</string>
@@ -157,7 +156,6 @@
     <string name="lng_playlist_deleted">பிளேலிச்ட் நீக்கப்பட்டது</string>
     <string name="lng_playlist_added">பிளேலிச்ட்டில் சேர்க்கப்பட்டது</string>
     <string name="lng_search_library">உங்கள் நூலகத்தைத் தேடுங்கள்…</string>
-    <string name="lng_tasker_start">முன்னர் சேமிக்கப்பட்ட நிலையைப் பயன்படுத்தி ஆக்சியோவைத் தொடங்குகிறது. சேமிக்கப்பட்ட நிலை எதுவும் கிடைக்கவில்லை என்றால், எல்லா பாடல்களும் மாற்றப்படும். பிளேபேக் உடனடியாக தொடங்கும்.\n\n எச்சரிக்கை: இந்த சேவையை கட்டுப்படுத்துவதில் கவனமாக இருங்கள், நீங்கள் அதை மூடிவிட்டு அதை மீண்டும் பயன்படுத்த முயற்சித்தால், நீங்கள் பயன்பாட்டை செயலிழக்கச் செய்வீர்கள்.</string>
     <string name="set_ui_desc">பயன்பாட்டின் கருப்பொருள் மற்றும் வண்ணங்களை மாற்றவும்</string>
     <string name="set_theme">கருப்பொருள்</string>
     <string name="set_theme_auto">தானியங்கி</string>

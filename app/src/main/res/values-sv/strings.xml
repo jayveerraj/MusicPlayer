@@ -298,8 +298,6 @@
     <string name="lng_empty_playlists">Dina spellistor kommer visas här.</string>
     <string name="lng_empty_genres">Dina genrer kommer visas här.</string>
     <string name="cdc_alac">Apples förlustfria ljudkodek (ALAC)</string>
-    <string name="lbl_start_playback">Påbörja uppspelning</string>
     <string name="set_cover_mode_save_space">Spara utrymme</string>
     <string name="cnt_mp4">MPEG-4 innehållande %s</string>
-    <string name="lng_tasker_start">Påbörjar Music Player med det tidigare sparade tillståndet. Om inget sparad tillstånd är tillgängligt kommer alla låtar blandas. Uppspelning börjar omedelbart. \n\nOBS: Var försiktig vid användning av denna tjänst, om du stänger ner den och sedan försöker använda den igen kommer du troligen få appen att krascha.</string>
 </resources>

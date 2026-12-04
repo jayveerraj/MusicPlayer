@@ -91,7 +91,6 @@
     <string name="lbl_replaygain_album">تنظیم ReplayGain آلبوم</string>
     <string name="lbl_shuffle_shortcut_short">بر زدن</string>
     <string name="lbl_shuffle_shortcut_long">بر زدن همه</string>
-    <string name="lbl_start_playback">شروع پخش</string>
     <string name="lbl_ok">تایید</string>
     <string name="lbl_cancel">لغو</string>
     <string name="lbl_save">ذخیره</string>
@@ -122,7 +121,6 @@
     <string name="lng_playlist_deleted">فهرست پخش حذف شد</string>
     <string name="lng_playlist_added">به فهرست پخش افزوده شد</string>
     <string name="lng_search_library">جست و جو در کتابخانه…</string>
-    <string name="lng_tasker_start">Music Player را با استفاده از وضعیت ذخیره شده قبلی شروع می‌کند. اگر هیچ وضعیت ذخیره شده‌ای در دسترس نباشد، همه آهنگ‌ها به صورت تصادفی پخش می‌شوند. پخش بلافاصله شروع می‌شود.\n\nهشدار: در کنترل این سرویس مراقب باشید، اگر آن را ببندید و دوباره سعی کنید از آن استفاده کنید، احتمالاً برنامه از کار می‌افتد.</string>
     <string name="lng_empty_songs">آهنگ‌های شما اینجا ظاهر می‌شوند.</string>
     <string name="lng_empty_albums">آلبوم‌های شما اینجا ظاهر می‌شوند.</string>
     <string name="lng_empty_artists">هنرمندان شما اینجا ظاهر می‌شوند.</string>

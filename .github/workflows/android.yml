@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      HAS_RELEASE_KEY: ${{ secrets.MUSICPLAYER_KEYSTORE_BASE64 != '' }}
 
     steps:
     - name: Install ninja-build
@@ -24,10 +26,26 @@ jobs:
         cache: gradle
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
-    - name: Build debug APK with Gradle
-      run: ./gradlew app:packageDebug
-    - name: Upload debug APK artifact
+
+    # Only release builds are made: minified, without logging, and never debuggable.
+    - name: Build release APK
+      if: env.HAS_RELEASE_KEY != 'true'
+      run: ./gradlew app:assembleRelease
+    # The key only exists as a GitHub Actions secret, never in the repository.
+    - name: Build signed release APK
+      if: env.HAS_RELEASE_KEY == 'true'
+      env:
+        MUSICPLAYER_KEYSTORE_BASE64: ${{ secrets.MUSICPLAYER_KEYSTORE_BASE64 }}
+        MUSICPLAYER_KEYSTORE_PASSWORD: ${{ secrets.MUSICPLAYER_KEYSTORE_PASSWORD }}
+        MUSICPLAYER_KEY_ALIAS: ${{ secrets.MUSICPLAYER_KEY_ALIAS }}
+      run: |
+        export MUSICPLAYER_KEYSTORE_FILE="$RUNNER_TEMP/musicplayer-release.p12"
+        echo "$MUSICPLAYER_KEYSTORE_BASE64" | base64 --decode > "$MUSICPLAYER_KEYSTORE_FILE"
+        ./gradlew app:assembleRelease
+        rm -f "$MUSICPLAYER_KEYSTORE_FILE"
+    - name: Upload release APK artifact
+      if: ${{ hashFiles('app/build/outputs/apk/release/app-release.apk') != '' }}
       uses: actions/upload-artifact@v4
       with:
-        name: MusicPlayer-debug
-        path: ./app/build/outputs/apk/debug/app-debug.apk
+        name: MusicPlayer-release
+        path: ./app/build/outputs/apk/release/app-release.apk

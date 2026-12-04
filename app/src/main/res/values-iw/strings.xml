@@ -287,7 +287,6 @@
     <string name="lng_playlist_exported">רשימת השמעה יוצאה</string>
     <string name="lbl_export_playlist">יצא רשימת השמעה</string>
     <string name="err_export_failed">אין יכולת לייצא רשימת השמעה מהקובץ הנ”ל</string>
-    <string name="lbl_start_playback">התחל השמעה</string>
     <string name="set_remember_pause">זכור השהיה</string>
     <string name="set_replay_gain_mode_off">כבוי</string>
     <string name="lbl_more">עוד</string>
@@ -296,7 +295,6 @@
     <string name="def_album">אלבום לא ידוע</string>
     <string name="lbl_replaygain_track">תיקון רצועות ReplayGain</string>
     <string name="lbl_replaygain_album">תיקון אלבומים ReplayGain</string>
-    <string name="lng_tasker_start">מפעיל Music Player במצב שנשמר קודם לכן. אם אין מצב שמור זמין, כל השירים יתערבבו. השמעה תתחיל מידית.\n\nאזהרה: היזהר בשליטה בשירות זה, אם תסגרו אותו ואחר כך תנסו להשתמש בו שוב, ייתכן שתקרסו את האפליקציה.</string>
     <string name="set_remember_pause_desc">הישאר בניגון/בהשהיה בעת דילוג או עריכה של התור</string>
     <string name="cdc_alac">קודק אודיו Apple ללא אובדן נתונים (ALAC)</string>
     <string name="lng_empty_songs">השירים שלך יופיעו כאן.</string>

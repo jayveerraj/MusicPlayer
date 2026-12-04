@@ -33,6 +33,7 @@ import androidx.media.MediaBrowserServiceCompat
 import androidx.media.utils.MediaConstants
 import com.jayveerraj.musicplayer.music.service.MusicServiceFragment
 import com.jayveerraj.musicplayer.playback.service.PlaybackServiceFragment
+import com.jayveerraj.musicplayer.util.TrustedCallers
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import timber.log.Timber
@@ -94,7 +95,11 @@ class MusicPlayerService :
         clientPackageName: String,
         clientUid: Int,
         rootHints: Bundle?,
-    ): BrowserRoot {
+    ): BrowserRoot? {
+        // Other apps could otherwise list the whole library.
+        if (!TrustedCallers.isTrusted(this, clientUid, clientPackageName)) {
+            return null
+        }
         return musicFragment.getRoot()
     }
 

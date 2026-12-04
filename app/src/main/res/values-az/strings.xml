@@ -65,7 +65,6 @@
     <string name="lbl_song_detail">Detallara bax</string>
     <string name="lbl_sample_rate">Nümunə sürəti</string>
     <string name="lbl_more">Daha çox</string>
-    <string name="lbl_start_playback">Səsləndirməni başlat</string>
     <string name="lbl_cancel">İmtina et</string>
     <string name="lbl_reset">Sıfırla</string>
     <string name="lbl_queue">Növbə</string>
@@ -330,7 +329,6 @@
     <string name="clr_cyan">Siyan</string>
     <string name="clr_teal">Tıl</string>
     <string name="clr_lime">Limon yaşılı</string>
-    <string name="lng_tasker_start">Music Player-nu əvvəldən saxlanmış vəziyyətdən istifadə edərək başlatmaq. Saxlanmış vəziyyət mövcud deyilsə, büyün mahnılar qarışdırılacaq. Səsləndirmə dərhal başlayacaq.\n\nXƏBƏRDARLIQ: Bu xidmətdən istifadə edərkən diqqətli olun, onu bağlasanız və sonra yenidən istifadə etməyə cəhd etsəniz, ehtimal ki, proqram çökəcək.</string>
     <string name="set_bar_action">Fərdi səsləndirmə barı hərəkəti</string>
     <string name="set_rewind_prev">Geri atlamadan əvvəl geri sar</string>
     <string name="set_rewind_prev_desc">Əvvəlki mahnıya keçmədən əvvəl geri sar</string>

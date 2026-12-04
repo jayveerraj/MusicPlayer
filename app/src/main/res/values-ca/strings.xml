@@ -91,7 +91,6 @@
     <string name="lbl_replaygain_album">Ajust de guany de l\'àlbum (ReplayGain)</string>
     <string name="lbl_shuffle_shortcut_short">Aleatori</string>
     <string name="lbl_shuffle_shortcut_long">Reproducció aleatòria</string>
-    <string name="lbl_start_playback">Inicia la reproducció</string>
     <string name="lbl_ok">D\'acord</string>
     <string name="lbl_cancel">Cancel·la</string>
     <string name="lbl_save">Desa</string>
@@ -123,7 +122,6 @@
     <string name="lng_playlist_added">S\'ha afegit a la llista de reproducció</string>
     <string name="desc_shuffle">Activa o desactiva el mode aleatori</string>
     <string name="lng_search_library">Cerqueu a la fonoteca…</string>
-    <string name="lng_tasker_start">Inicia l\'Music Player amb l\'estat desat anteriorment. Si no n\'hi ha cap, es reproduiran totes les cançons aleatòriament. La reproducció començarà immediatament.\n\nAVÍS: Aneu amb compte en controlar aquest servei; si el tanqueu i després proveu de tornar-lo a utilitzar, probablement fareu fallar l\'aplicació.</string>
     <string name="lng_empty_songs">Aquí apareixeran les cançons.</string>
     <string name="lng_empty_albums">Aquí apareixeran els àlbums.</string>
     <string name="lng_empty_artists">Aquí apareixeran els artistes.</string>

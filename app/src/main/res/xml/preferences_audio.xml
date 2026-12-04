@@ -32,10 +32,17 @@
     <PreferenceCategory android:title="@string/lbl_lyrics">
 
         <SwitchPreferenceCompat
-            app:defaultValue="true"
+            app:defaultValue="false"
             app:key="@string/set_key_online_lyrics"
             app:summary="@string/set_online_lyrics_desc"
             app:title="@string/set_online_lyrics" />
+
+        <com.jayveerraj.musicplayer.settings.ui.IntListPreference
+            app:defaultValue="@integer/voice_clarity_off"
+            app:entries="@array/entries_voice_clarity"
+            app:entryValues="@array/values_voice_clarity"
+            app:key="@string/set_key_voice_clarity"
+            app:title="@string/set_voice_clarity" />
 
     </PreferenceCategory>
 

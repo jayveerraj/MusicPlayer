@@ -113,7 +113,6 @@
     <string name="lbl_shuffle_shortcut_long">全部隨機播放</string>
     <string name="lbl_cancel">取消</string>
     <string name="lng_playlist_created">已建立播放清單</string>
-    <string name="lbl_start_playback">開始播放</string>
     <string name="lbl_import">匯入</string>
     <string name="lbl_export">匯出</string>
     <string name="lbl_export_playlist">匯出播放清單</string>
@@ -256,7 +255,6 @@
     <string name="lbl_selection">選取項目</string>
     <string name="set_with_hidden">隱藏項目</string>
     <string name="set_hide_collaborators">隱藏合作夥伴</string>
-    <string name="lng_tasker_start">以先前儲存的狀態啟動 Music Player。\n如果沒有可用存檔，將會立即隨機播放所有曲目。\n\n警告：請謹慎使用這項服務，停用後再次啟用可能會導致應用程式崩潰。</string>
     <string name="set_rewind_prev">返回前倒帶</string>
     <string name="set_repeat_pause">重播暫停</string>
     <string name="set_cover_mode_balanced">平衡</string>

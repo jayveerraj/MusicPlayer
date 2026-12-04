@@ -306,8 +306,6 @@
     <string name="lng_empty_genres">Itt fognak megjelenni a műfajaid.</string>
     <string name="set_cover_mode_as_is">Ahogy van</string>
     <string name="cnt_mp4">MPEG-4, amely tartalmazza a %s-t</string>
-    <string name="lbl_start_playback">Indítsd el a lejátszást</string>
-    <string name="lng_tasker_start">Elindítja az Music Player-t a korábban mentett állapot használatával. Ha nincs mentett állapot, akkor minden szám véletlenszerűen lejátszásra kerül. A lejátszás azonnal elindul.\n\nFIGYELEM: Légy óvatos a szolgáltatás vezérlésével, mert ha bezárod, majd újra próbálod használni, valószínűleg összeomlik az alkalmazás.</string>
     <string name="lng_empty_playlists">Itt fognak megjelenni a lejátszási listáid.</string>
     <string name="set_cover_mode_save_space">Helytakarékos</string>
     <string name="cdc_alac">Apple veszteségmentes audió kodek (ALAC)</string>

@@ -20,12 +20,9 @@
 #define MUSICPLAYER_UTIL_H
 
 #include <jni.h>
-#include <android/log.h>
 
-#define LOG_TAG "taglib_jni"
-#define LOGE(...) \
-  ((void)__android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__))
-#define LOGD(...) \
-  ((void)__android_log_print(ANDROID_LOG_DEBUG, LOG_TAG, __VA_ARGS__))
+// Nothing is written to the system log: messages would expose file names.
+#define LOGE(...) ((void)0)
+#define LOGD(...) ((void)0)
 
 #endif //MUSICPLAYER_UTIL_H
