@@ -16,8 +16,11 @@ android {
 
     defaultConfig {
         applicationId "com.jayveerraj.musicplayer"
-        versionName "4.1.5"
-        versionCode 75
+        // Each CI build gets a higher number, so a new APK installs as an update over the old one.
+        // The version code starts above 75, the last one inherited from Auxio.
+        def buildNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "0").toInteger()
+        versionCode 100 + buildNumber
+        versionName "1.0.${buildNumber}"
 
         minSdk min_sdk
         // randomly flickers between deprecated and required depending on what mood my gradle is in

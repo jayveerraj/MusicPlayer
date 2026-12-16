@@ -1,0 +1,13 @@
+A simple, offline-first music player for Android.
+
+<b>Features</b>
+<ul>
+<li>Browse your library by songs, albums, artists, genres, playlists and folders</li>
+<li>Synced lyrics from embedded tags</li>
+<li>Home feed with top songs, playlists, genre mixes and favourite artists</li>
+<li>Music folders and .m3u/.m3u8 files show up as playlists</li>
+<li>Optional online synced lyrics from LRCLIB, cached on the device</li>
+<li>Lyrics from .lrc files next to songs, with timing adjustment and text size</li>
+<li>Voice clarity audio processing for following lyrics and speech</li>
+<li>Private by design: no tracking, no logging, no app-data backups</li>
+</ul>
