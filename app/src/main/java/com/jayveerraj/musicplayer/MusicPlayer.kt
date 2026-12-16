@@ -31,7 +31,7 @@ import com.jayveerraj.musicplayer.ui.UISettings
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
 
-/** A simple, rational music player for android. */
+/** A simple, offline-first music player for Android. */
 @HiltAndroidApp
 class MusicPlayer : Application() {
     @Inject lateinit var imageSettings: ImageSettings

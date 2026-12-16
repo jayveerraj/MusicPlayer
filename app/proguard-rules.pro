@@ -61,6 +61,27 @@
     void recoverOriginalLayoutParams();
 }
 
+# Used reflectively by MainFragment. Without these rules R8 narrows the parameter to its only
+# implementation and removes the listener class, so the lookup fails and the app crashes on launch.
+-keep class com.google.android.material.floatingactionbutton.FloatingActionButton$OnVisibilityChangedListener
+-keepclassmembers class com.google.android.material.floatingactionbutton.FloatingActionButton {
+    void hide(com.google.android.material.floatingactionbutton.FloatingActionButton$OnVisibilityChangedListener, boolean);
+}
+
+# Fields read reflectively by FrameworkUtil and IntListPreference.
+-keepclassmembers class androidx.viewpager2.widget.ViewPager2 {
+    *** mRecyclerView;
+}
+-keepclassmembers class androidx.recyclerview.widget.RecyclerView {
+    int mTouchSlop;
+}
+-keepclassmembers class androidx.appcompat.widget.AppCompatButton {
+    *** mBackgroundTintHelper;
+}
+-keepclassmembers class androidx.preference.Preference {
+    *** mDefaultValue;
+}
+
 # Make AGP shut up about classes that aren't even used.
 -dontwarn org.bouncycastle.jsse.BCSSLParameters
 -dontwarn org.bouncycastle.jsse.BCSSLSocket
