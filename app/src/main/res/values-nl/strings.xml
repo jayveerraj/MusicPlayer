@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Info namespace | App labels -->
-    <string name="info_app_desc">Een eenvoudige, rationele muziekspeler voor Android.</string>
     <!-- Label Namespace | Static Labels -->
     <string name="lbl_retry">Probeer opnieuw</string>
     <string name="lbl_genres">Genres</string>

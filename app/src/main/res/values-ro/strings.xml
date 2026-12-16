@@ -67,7 +67,6 @@
         <item quantity="other">%d de albume</item>
     </plurals>
     <string name="fmt_lib_total_duration">Durată totală: %s</string>
-    <string name="info_app_desc">Un player muzical simplu și rațional pentru Android.</string>
     <string name="lbl_album_live">Album live</string>
     <string name="lbl_album_remix">Album cu remixuri</string>
     <string name="lbl_single_live">Single live</string>

@@ -80,7 +80,6 @@
     <string name="set_round_mode">Ümarad nurgad</string>
     <string name="set_round_mode_desc">Kasutajaliidese elementide puhul pruugi ümaraid nurki (eeldab, et ka kaanepiltide nurgad on ümarad)</string>
     <string name="lbl_indexing">Laadime muusikat</string>
-    <string name="info_app_desc">Lihtne ja ratsionaalne muusikamängija Androidi jaoks.</string>
     <string name="lbl_album">Album</string>
     <string name="lbl_retry">Proovi uuesti</string>
     <string name="lbl_songs">Palad</string>

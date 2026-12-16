@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="lbl_retry">再試行</string>
-    <string name="info_app_desc">Android 用のシンプルで合理的な音楽プレーヤー。</string>
     <string name="lbl_artists">アーティスト</string>
     <string name="lbl_genres">ジャンル</string>
     <string name="lbl_duration">曲の長さ</string>

@@ -68,7 +68,6 @@
     <string name="lbl_name">Nama</string>
     <string name="lbl_artist">Artis</string>
     <string name="lbl_album">Album</string>
-    <string name="info_app_desc">Pemutar musik yang sederhana dan rasional untuk android.</string>
     <string name="lbl_indexer">Pemuatan musik</string>
     <string name="lng_widget">Lihat dan kendalikan pemutaran musik</string>
     <string name="lbl_date">Tanggal</string>

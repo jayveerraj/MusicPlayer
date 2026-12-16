@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="info_app_desc">Jednoduchý, rozumný hudobný prehrávač pre Android.</string>
     <string name="lbl_indexer">Načítavanie hudby</string>
     <string name="lbl_indexing">Hudba sa načítava</string>
     <string name="lbl_observing">Sledovanie zmien v hudobnej knižnici</string>

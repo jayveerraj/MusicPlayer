@@ -97,7 +97,6 @@
         <item quantity="one">%d Album</item>
         <item quantity="other">%d Alben</item>
     </plurals>
-    <string name="info_app_desc">Ein einfacher, rationaler Musikplayer für Android.</string>
     <string name="lng_widget">Musikwiedergabe anzeigen und kontrollieren</string>
     <string name="lbl_artist">Künstler</string>
     <string name="lbl_album">Album</string>

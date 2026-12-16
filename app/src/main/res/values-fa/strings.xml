@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="lbl_indexer">بارگیری موسیقی</string>
-    <string name="info_app_desc">یک پخش کننده موسیقی ساده و منطقی برای اندروید.</string>
     <string name="lbl_retry">تلاش مجدد</string>
     <string name="lbl_album">آلبوم</string>
     <string name="lbl_album_live">آلبوم زنده</string>

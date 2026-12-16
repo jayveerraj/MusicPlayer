@@ -161,7 +161,6 @@
     <string name="lbl_indexing">A carregar música</string>
     <string name="lbl_observing">A monitorizar a biblioteca de música</string>
     <string name="lbl_equalizer">Equalizador</string>
-    <string name="info_app_desc">Um reprodutor de música simples e racional para Android.</string>
     <string name="set_display">Mostrar</string>
     <string name="set_lib_tabs">Abas da biblioteca</string>
     <string name="set_lib_tabs_desc">Altere a visibilidade e a ordem das abas da biblioteca</string>

@@ -74,7 +74,6 @@
     <string name="lbl_path_style">Стил на пътя</string>
     <string name="lbl_path_style_relative">Относително</string>
     <string name="lbl_windows_paths">Използване на съвместими с Windows пътища</string>
-    <string name="info_app_desc">Прост, рационален музикален плейър за android.</string>
     <string name="lbl_indexing">Зареждане на музика</string>
     <string name="lbl_albums">Албуми</string>
     <string name="lbl_ep_live">EP на живо</string>

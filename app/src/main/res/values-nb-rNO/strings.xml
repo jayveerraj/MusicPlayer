@@ -222,7 +222,6 @@
     <string name="fmt_list">%1$s, %2$s</string>
     <string name="clr_lime">Limegrønn</string>
     <string name="fmt_db_neg">-%.1f dB</string>
-    <string name="info_app_desc">En enkel, rasjonell musikkspiller for Android.</string>
     <string name="lbl_retry">Prøv igjen</string>
     <string name="lbl_all_songs">Alle spor</string>
     <string name="lbl_albums">Album</string>

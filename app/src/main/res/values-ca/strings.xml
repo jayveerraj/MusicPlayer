@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="info_app_desc">Un reproductor de música simple i racional per a Android.</string>
     <string name="lbl_indexer">Càrrega de música</string>
     <string name="lbl_indexing">S\'està carregant la música</string>
     <string name="lbl_observing">S\'està supervisant la fonoteca</string>

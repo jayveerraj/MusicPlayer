@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Info namespace | App labels -->
-    <string name="info_app_desc">Un lettore musicale semplice ed intuitivo per Android.</string>
     <string name="lng_widget">Visualizza e gestisci la riproduzione musicale</string>
     <string name="lbl_retry">Riprova</string>
     <string name="lbl_genres">Generi</string>

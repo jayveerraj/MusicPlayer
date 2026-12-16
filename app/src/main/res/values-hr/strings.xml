@@ -149,7 +149,6 @@
         <item quantity="few">%d albuma</item>
         <item quantity="other">%d albuma</item>
     </plurals>
-    <string name="info_app_desc">Jednostavan i racionalan izvođač glazbe za Android.</string>
     <string name="lbl_retry">Pokušaj ponovo</string>
     <string name="lbl_indexer">Učitavanje glazbe</string>
     <string name="lng_widget">Prikaži i upravljaj reprodukcijom glazbe</string>

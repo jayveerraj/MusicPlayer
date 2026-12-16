@@ -76,7 +76,6 @@
     <string name="lbl_size">Taille</string>
     <string name="set_display">Affichage</string>
     <string name="set_lib_tabs">Onglets de la bibliothèque</string>
-    <string name="info_app_desc">Un lecteur de musique simple et rationnel pour Android.</string>
     <string name="lbl_indexer">Chargement de musiques</string>
     <string name="lng_widget">Afficher et contrôler la lecture de la musique</string>
     <string name="lng_indexing">Chargement de votre bibliothèque musicale…</string>

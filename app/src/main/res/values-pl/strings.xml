@@ -152,7 +152,6 @@
     <string name="desc_exit">Zatrzymaj odtwarzanie</string>
     <string name="cdc_mp4">MPEG-4</string>
     <string name="cdc_ogg">Ogg</string>
-    <string name="info_app_desc">Prosty i praktyczny odtwarzacz muzyki na Androida.</string>
     <string name="desc_music_location_delete">Usuń folder</string>
     <string name="desc_queue_bar">Pokaż kolejkę</string>
     <string name="cdc_aac">AAC</string>

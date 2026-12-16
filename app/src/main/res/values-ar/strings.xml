@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="info_app_desc">مشغّل صوتيات بسيطٌ وعمليٌّ لنظام أندرويد.</string>
     <string name="lbl_observing">يُراقب مكتبة الصوتيات</string>
     <string name="lbl_retry">إعادة المحاولة</string>
     <string name="lbl_albums">الألبومات</string>

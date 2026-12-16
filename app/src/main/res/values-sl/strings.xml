@@ -33,7 +33,6 @@
     <string name="set_replay_gain_mode_track">Prednost pesmi</string>
     <string name="def_playback">Glasba ni v predavanju</string>
     <string name="lbl_genres">Žanri</string>
-    <string name="info_app_desc">Preprost, racionalen predvajalnik glasbe za Android.</string>
     <string name="lng_indexing">Nalaganje vaše glasbene knjižnice…</string>
     <string name="set_rewind_prev_desc">Previj nazaj pred skokom na prejšnjo pesem</string>
     <string name="fmt_bitrate">%d kbps</string>

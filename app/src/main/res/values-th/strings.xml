@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="info_app_desc">แอปเล่นเพลงที่ใช้งานง่ายและมีเหตุผลสำหรับ Android</string>
     <string name="lbl_indexer">โหลดเพลง</string>
     <string name="lbl_indexing">กำลังโหลดเพลง</string>
     <string name="lbl_observing">กำลังเฝ้าสังเกตคลังเพลง</string>

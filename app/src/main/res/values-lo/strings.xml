@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="info_app_desc">ເຄື່ອງຫຼິ້ນເພງທີ່ລຽບງ່າຍ ແລະ ມີເຫດຜົນສຳລັບ Android.</string>
     <string name="lbl_indexer">ກຳລັງໂຫຼດເພງ</string>
     <string name="lbl_indexing">ກຳລັງໂຫຼດເພງ</string>
     <string name="lbl_observing">ກຳລັງກວດສອບຄັງເພງ</string>

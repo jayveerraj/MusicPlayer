@@ -46,7 +46,6 @@
         <item quantity="one">%d கலைஞர்</item>
         <item quantity="other">%d கலைஞர்கள்</item>
     </plurals>
-    <string name="info_app_desc">ஆண்ட்ராய்டு க்கான எளிய, பகுத்தறிவு இசை வீரர்.</string>
     <string name="lbl_indexer">இசை ஏற்றுதல்</string>
     <string name="lbl_indexing">இசையை ஏற்றுகிறது</string>
     <string name="lbl_observing">கண்காணிப்பு இசை நூலகம்</string>
