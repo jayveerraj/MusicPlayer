@@ -43,7 +43,7 @@
                 android:gravity="bottom|end"
                 android:layout_margin="@dimen/spacing_medium"
                 app:sdMainFabAnimationRotateAngle="135"
-                app:sdMainFabClosedIconColor="@android:color/white"
+                app:sdMainFabClosedIconColor="?attr/colorOnPrimaryContainer"
                 app:sdMainFabClosedSrc="@drawable/ic_add_24" />
 
         </com.jayveerraj.musicplayer.ui.EdgeFrameLayout>

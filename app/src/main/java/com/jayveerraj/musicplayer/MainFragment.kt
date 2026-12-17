@@ -21,6 +21,7 @@ package com.jayveerraj.musicplayer
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewTreeObserver
 import android.view.WindowInsets
 import androidx.activity.BackEventCompat
@@ -36,7 +37,6 @@ import com.google.android.material.bottomsheet.BackportBottomSheetBehavior
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.shape.MaterialShapeDrawable
 import com.google.android.material.shape.ShapeAppearanceModel
-import com.google.android.material.transition.MaterialFadeThrough
 import com.jayveerraj.musicplayer.databinding.FragmentMainBinding
 import com.jayveerraj.musicplayer.detail.DetailViewModel
 import com.jayveerraj.musicplayer.detail.Show
@@ -55,6 +55,7 @@ import com.jayveerraj.musicplayer.playback.queue.QueueBottomSheetBehavior
 import com.jayveerraj.musicplayer.ui.DialogAwareNavigationListener
 import com.jayveerraj.musicplayer.ui.UISettings
 import com.jayveerraj.musicplayer.ui.ViewBindingFragment
+import com.jayveerraj.musicplayer.ui.setFadeThroughTransitions
 import com.jayveerraj.musicplayer.util.collect
 import com.jayveerraj.musicplayer.util.collectImmediately
 import com.jayveerraj.musicplayer.util.context
@@ -63,6 +64,7 @@ import com.jayveerraj.musicplayer.util.getAttrColorCompat
 import com.jayveerraj.musicplayer.util.getDimen
 import com.jayveerraj.musicplayer.util.lazyReflectedMethod
 import com.jayveerraj.musicplayer.util.navigateSafe
+import com.jayveerraj.musicplayer.util.scale
 import com.jayveerraj.musicplayer.util.unlikelyToBeNull
 import com.leinardi.android.speeddial.SpeedDialActionItem
 import com.leinardi.android.speeddial.SpeedDialView
@@ -97,12 +99,12 @@ class MainFragment :
     private var lastCornerSize = Float.NaN
     private var maxScaleXDistance = 0f
     private var sheetRising: Boolean? = null
+    private var playbackBarCover: View? = null
     @Inject lateinit var uiSettings: UISettings
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enterTransition = MaterialFadeThrough()
-        exitTransition = MaterialFadeThrough()
+        setFadeThroughTransitions()
     }
 
     override fun onCreateBinding(inflater: LayoutInflater) = FragmentMainBinding.inflate(inflater)
@@ -261,6 +263,7 @@ class MainFragment :
         detailBackCallback = null
         selectionBackCallback = null
         navigationListener = null
+        playbackBarCover = null
         binding.homeNewPlaylistFab.setChangeListener(null)
         binding.homeNewPlaylistFab.setOnActionSelectedListener(null)
     }
@@ -362,6 +365,17 @@ class MainFragment :
 
         // Prevent interactions when the playback panel fully fades out.
         binding.playbackPanelFragment.isInvisible = binding.playbackPanelFragment.alpha == 0f
+
+        // Grow the bar cover as it hands off to the panel, which settles in from a slight
+        // inset. setScale is a no-op when unchanged, so this stays cheap per frame.
+        val barCover =
+            playbackBarCover?.takeIf { it.isAttachedToWindow }
+                ?: binding.playbackBarFragment.findViewById<View>(R.id.playback_cover).also {
+                    playbackBarCover = it
+                }
+        barCover?.scale = 1f + BAR_COVER_MAX_SCALE_DELTA * (1f - binding.playbackBarFragment.alpha)
+        binding.playbackPanelFragment.scale =
+            1f - PANEL_MAX_SCALE_DELTA * (1f - binding.playbackPanelFragment.alpha)
 
         binding.queueSheet.apply {
             // Queue sheet (not queue content) should fade out with the playback panel.
@@ -747,6 +761,9 @@ class MainFragment :
     }
 
     private companion object {
+        const val BAR_COVER_MAX_SCALE_DELTA = 0.15f
+        const val PANEL_MAX_SCALE_DELTA = 0.05f
+
         val FAB_HIDE_FROM_USER_FIELD: Method by
             lazyReflectedMethod(
                 FloatingActionButton::class,

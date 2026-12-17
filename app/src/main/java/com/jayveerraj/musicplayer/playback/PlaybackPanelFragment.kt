@@ -27,6 +27,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.MenuItem
 import android.view.View
+import android.view.animation.PathInterpolator
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.widget.Toolbar
@@ -55,6 +56,7 @@ import com.jayveerraj.musicplayer.ui.ViewBindingFragment
 import com.jayveerraj.musicplayer.util.collectImmediately
 import com.jayveerraj.musicplayer.util.dampen
 import com.jayveerraj.musicplayer.util.recycler
+import com.jayveerraj.musicplayer.util.scale
 import com.jayveerraj.musicplayer.util.showToast
 import com.jayveerraj.musicplayer.util.smoothScrollByPageTo
 import com.jayveerraj.musicplayer.util.systemBarInsetsCompat
@@ -225,6 +227,7 @@ class PlaybackPanelFragment :
         binding.playbackAlbum?.isSelected = false
         binding.playbackToolbar.setOnMenuItemClickListener(null)
         userAwarePagerCallback?.release()
+        binding.playbackPager.animate().cancel()
         binding.playbackPager?.adapter = null
     }
 
@@ -296,8 +299,23 @@ class PlaybackPanelFragment :
     }
 
     private fun updatePlaying(isPlaying: Boolean) {
-        requireBinding().playbackPlayPause.isChecked = isPlaying
-        requireBinding().playbackSeekBar?.setWaveEnabled(isPlaying)
+        val binding = requireBinding()
+        binding.playbackPlayPause.isChecked = isPlaying
+        binding.playbackSeekBar?.setWaveEnabled(isPlaying)
+        val coverScale = if (isPlaying) 1f else PAUSED_COVER_SCALE
+        binding.playbackPager.apply {
+            animate().cancel()
+            if (isShown) {
+                animate()
+                    .scaleX(coverScale)
+                    .scaleY(coverScale)
+                    .setDuration(COVER_SCALE_DURATION_MS)
+                    .setInterpolator(COVER_SCALE_INTERPOLATOR)
+                    .start()
+            } else {
+                scale = coverScale
+            }
+        }
     }
 
     private fun updateShuffled(isShuffled: Boolean) {
@@ -402,5 +420,11 @@ class PlaybackPanelFragment :
             Direction.FORWARDS -> playbackModel.stepForward()
             Direction.BACKWARDS -> playbackModel.stepBackwards()
         }
+    }
+
+    private companion object {
+        const val PAUSED_COVER_SCALE = 0.92f
+        const val COVER_SCALE_DURATION_MS = 200L
+        val COVER_SCALE_INTERPOLATOR = PathInterpolator(0.4f, 0f, 0.2f, 1f)
     }
 }

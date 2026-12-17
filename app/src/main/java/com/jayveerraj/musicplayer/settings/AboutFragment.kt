@@ -25,7 +25,6 @@ import androidx.core.view.updatePadding
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import com.google.android.material.transition.MaterialFadeThrough
 import com.jayveerraj.musicplayer.BuildConfig
 import com.jayveerraj.musicplayer.R
 import com.jayveerraj.musicplayer.databinding.FragmentAboutBinding
@@ -33,6 +32,7 @@ import com.jayveerraj.musicplayer.lyrics.LyricsRepository
 import com.jayveerraj.musicplayer.music.MusicViewModel
 import com.jayveerraj.musicplayer.playback.formatDurationMs
 import com.jayveerraj.musicplayer.ui.ViewBindingFragment
+import com.jayveerraj.musicplayer.ui.setFadeThroughTransitions
 import com.jayveerraj.musicplayer.util.collectImmediately
 import com.jayveerraj.musicplayer.util.openInBrowser
 import com.jayveerraj.musicplayer.util.showToast
@@ -51,8 +51,7 @@ class AboutFragment : ViewBindingFragment<FragmentAboutBinding>() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enterTransition = MaterialFadeThrough()
-        exitTransition = MaterialFadeThrough()
+        setFadeThroughTransitions()
     }
 
     override fun onCreateBinding(inflater: LayoutInflater) = FragmentAboutBinding.inflate(inflater)

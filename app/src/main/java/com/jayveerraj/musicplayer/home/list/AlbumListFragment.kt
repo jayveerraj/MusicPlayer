@@ -33,6 +33,7 @@ import com.jayveerraj.musicplayer.list.ListViewModel
 import com.jayveerraj.musicplayer.list.SelectableListListener
 import com.jayveerraj.musicplayer.list.adapter.SelectionIndicatorAdapter
 import com.jayveerraj.musicplayer.list.recycler.AlbumViewHolder
+import com.jayveerraj.musicplayer.list.recycler.EntranceAnimation
 import com.jayveerraj.musicplayer.list.recycler.FastScrollRecyclerView
 import com.jayveerraj.musicplayer.list.sort.Sort
 import com.jayveerraj.musicplayer.metadata.Album
@@ -59,12 +60,14 @@ class AlbumListFragment :
     override val musicModel: MusicViewModel by activityViewModels()
     override val playbackModel: PlaybackViewModel by activityViewModels()
     private val albumAdapter = AlbumAdapter(this)
+    private val entranceAnimation = EntranceAnimation()
 
     override fun onCreateBinding(inflater: LayoutInflater) =
         FragmentHomeListBinding.inflate(inflater)
 
     override fun onBindingCreated(binding: FragmentHomeListBinding, savedInstanceState: Bundle?) {
         super.onBindingCreated(binding, savedInstanceState)
+        entranceAnimation.restore(savedInstanceState)
 
         binding.homeRecycler.apply {
             id = R.id.home_album_recycler
@@ -157,6 +160,7 @@ class AlbumListFragment :
 
     private fun updateAlbums(albums: List<Album>) {
         albumAdapter.update(albums, homeModel.albumInstructions.consume())
+        entranceAnimation.onUpdate(requireBinding().homeRecycler, albums.isNotEmpty())
     }
 
     private fun updateNoMusicIndicator(empty: Boolean, indexingState: IndexingState?) {

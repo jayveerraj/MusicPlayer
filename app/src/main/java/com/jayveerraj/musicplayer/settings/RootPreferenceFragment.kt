@@ -23,11 +23,11 @@ import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
-import com.google.android.material.transition.MaterialFadeThrough
-import com.google.android.material.transition.MaterialSharedAxis
 import com.jayveerraj.musicplayer.R
 import com.jayveerraj.musicplayer.music.MusicViewModel
 import com.jayveerraj.musicplayer.settings.ui.WrappedDialogPreference
+import com.jayveerraj.musicplayer.ui.fadeThrough
+import com.jayveerraj.musicplayer.ui.sharedAxisX
 import com.jayveerraj.musicplayer.util.navigateSafe
 import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber as L
@@ -40,10 +40,10 @@ class RootPreferenceFragment : BasePreferenceFragment(R.xml.preferences_root) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        enterTransition = MaterialFadeThrough()
-        returnTransition = MaterialFadeThrough()
-        exitTransition = MaterialFadeThrough()
-        reenterTransition = MaterialSharedAxis(MaterialSharedAxis.X, false)
+        enterTransition = fadeThrough()
+        returnTransition = fadeThrough()
+        exitTransition = sharedAxisX(true)
+        reenterTransition = sharedAxisX(false)
     }
 
     override fun onOpenDialogPreference(preference: WrappedDialogPreference) {

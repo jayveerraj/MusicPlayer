@@ -36,7 +36,6 @@ import androidx.viewpager2.adapter.FragmentStateAdapter
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.tabs.TabLayoutMediator
-import com.google.android.material.transition.MaterialSharedAxis
 import com.jayveerraj.musicplayer.R
 import com.jayveerraj.musicplayer.databinding.FragmentHomeBinding
 import com.jayveerraj.musicplayer.detail.DetailViewModel
@@ -64,6 +63,7 @@ import com.jayveerraj.musicplayer.music.PlaylistMessage
 import com.jayveerraj.musicplayer.playback.PlaybackDecision
 import com.jayveerraj.musicplayer.playback.PlaybackViewModel
 import com.jayveerraj.musicplayer.ui.FadingToolbarOffsetListener
+import com.jayveerraj.musicplayer.ui.setSharedAxisXTransitions
 import com.jayveerraj.musicplayer.util.collect
 import com.jayveerraj.musicplayer.util.collectImmediately
 import com.jayveerraj.musicplayer.util.dampen
@@ -90,10 +90,7 @@ class HomeFragment : SelectionFragment<FragmentHomeBinding>() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        enterTransition = MaterialSharedAxis(MaterialSharedAxis.Z, true)
-        returnTransition = MaterialSharedAxis(MaterialSharedAxis.Z, false)
-        exitTransition = MaterialSharedAxis(MaterialSharedAxis.Z, true)
-        reenterTransition = MaterialSharedAxis(MaterialSharedAxis.Z, false)
+        setSharedAxisXTransitions()
     }
 
     override fun onCreateBinding(inflater: LayoutInflater) = FragmentHomeBinding.inflate(inflater)

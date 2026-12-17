@@ -26,7 +26,6 @@ import androidx.core.view.updatePadding
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.findNavController
 import com.google.android.material.appbar.AppBarLayout
-import com.google.android.material.transition.MaterialSharedAxis
 import com.jayveerraj.musicplayer.BuildConfig
 import com.jayveerraj.musicplayer.R
 import com.jayveerraj.musicplayer.databinding.FragmentDetailBinding
@@ -37,6 +36,7 @@ import com.jayveerraj.musicplayer.metadata.Music
 import com.jayveerraj.musicplayer.metadata.MusicParent
 import com.jayveerraj.musicplayer.music.MusicViewModel
 import com.jayveerraj.musicplayer.playback.PlaybackViewModel
+import com.jayveerraj.musicplayer.ui.setSharedAxisXTransitions
 import com.jayveerraj.musicplayer.util.getDimenPixels
 import com.jayveerraj.musicplayer.util.systemBarInsetsCompat
 import kotlin.math.abs
@@ -62,10 +62,7 @@ abstract class DetailFragment<P : MusicParent, C : Music> :
         lastWasScrolled = savedInstanceState?.getBoolean(KEY_SCROLLED) ?: false
         // Detail transitions are always on the X axis. Shared element transitions are more
         // semantically correct, but are also too buggy to be sensible.
-        enterTransition = MaterialSharedAxis(MaterialSharedAxis.Z, true)
-        returnTransition = MaterialSharedAxis(MaterialSharedAxis.Z, false)
-        exitTransition = MaterialSharedAxis(MaterialSharedAxis.Z, true)
-        reenterTransition = MaterialSharedAxis(MaterialSharedAxis.Z, false)
+        setSharedAxisXTransitions()
     }
 
     override fun onCreateBinding(inflater: LayoutInflater) = FragmentDetailBinding.inflate(inflater)

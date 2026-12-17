@@ -40,6 +40,7 @@ import com.jayveerraj.musicplayer.detail.DetailViewModel
 import com.jayveerraj.musicplayer.home.HomeFragmentDirections
 import com.jayveerraj.musicplayer.home.HomeViewModel
 import com.jayveerraj.musicplayer.list.ListViewModel
+import com.jayveerraj.musicplayer.list.recycler.EntranceAnimation
 import com.jayveerraj.musicplayer.metadata.Artist
 import com.jayveerraj.musicplayer.metadata.Song
 import com.jayveerraj.musicplayer.music.resolve
@@ -59,12 +60,14 @@ class HomeFeedFragment : ViewBindingFragment<FragmentHomeFeedBinding>() {
     private val detailModel: DetailViewModel by activityViewModels()
     private val playbackModel: PlaybackViewModel by activityViewModels()
     private val feedAdapter = HomeFeedAdapter()
+    private val entranceAnimation = EntranceAnimation()
 
     override fun onCreateBinding(inflater: LayoutInflater) =
         FragmentHomeFeedBinding.inflate(inflater)
 
     override fun onBindingCreated(binding: FragmentHomeFeedBinding, savedInstanceState: Bundle?) {
         super.onBindingCreated(binding, savedInstanceState)
+        entranceAnimation.restore(savedInstanceState)
         binding.homeFeedRecycler.adapter = feedAdapter
         binding.homeFeedEmptyAction.setOnClickListener { homeModel.startChooseMusicLocations() }
         collectImmediately(feedModel.feed, ::updateFeed)
@@ -79,7 +82,9 @@ class HomeFeedFragment : ViewBindingFragment<FragmentHomeFeedBinding>() {
         val empty = feed != null && feed.topSongs.songs.isEmpty()
         binding.homeFeedEmpty.isInvisible = !empty
         binding.homeFeedRecycler.isInvisible = empty
-        feedAdapter.submit(if (feed == null || empty) emptyList() else buildItems(feed))
+        val items = if (feed == null || empty) emptyList() else buildItems(feed)
+        feedAdapter.submit(items)
+        entranceAnimation.onUpdate(binding.homeFeedRecycler, items.isNotEmpty())
     }
 
     private fun buildItems(feed: HomeFeed): List<FeedItem> {

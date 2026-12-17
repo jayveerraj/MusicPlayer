@@ -5,6 +5,7 @@
     android:layout_width="@dimen/size_home_card"
     android:layout_height="wrap_content"
     android:background="@drawable/ui_item_ripple"
+    android:stateListAnimator="@animator/sel_press_scale"
     android:orientation="vertical"
     android:padding="@dimen/spacing_tiny">
 

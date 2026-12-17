@@ -28,7 +28,6 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.transition.MaterialSharedAxis
 import com.jayveerraj.musicplayer.R
 import com.jayveerraj.musicplayer.databinding.FragmentCollectionBinding
 import com.jayveerraj.musicplayer.databinding.ItemCollectionHeaderBinding
@@ -38,6 +37,7 @@ import com.jayveerraj.musicplayer.music.resolve
 import com.jayveerraj.musicplayer.music.resolveNames
 import com.jayveerraj.musicplayer.playback.PlaybackViewModel
 import com.jayveerraj.musicplayer.ui.ViewBindingFragment
+import com.jayveerraj.musicplayer.ui.setSharedAxisXTransitions
 import com.jayveerraj.musicplayer.util.collectImmediately
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -59,10 +59,7 @@ class CollectionFragment : ViewBindingFragment<FragmentCollectionBinding>() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enterTransition = MaterialSharedAxis(MaterialSharedAxis.X, true)
-        returnTransition = MaterialSharedAxis(MaterialSharedAxis.X, false)
-        exitTransition = MaterialSharedAxis(MaterialSharedAxis.X, true)
-        reenterTransition = MaterialSharedAxis(MaterialSharedAxis.X, false)
+        setSharedAxisXTransitions()
         collectionModel.setId(args.collectionId)
     }
 

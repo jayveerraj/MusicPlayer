@@ -30,13 +30,13 @@ import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.children
 import com.google.android.material.appbar.AppBarLayout
-import com.google.android.material.transition.MaterialSharedAxis
 import com.jayveerraj.musicplayer.R
 import com.jayveerraj.musicplayer.settings.ui.IntListPreference
 import com.jayveerraj.musicplayer.settings.ui.IntListPreferenceDialog
 import com.jayveerraj.musicplayer.settings.ui.PreferenceHeaderItemDecoration
 import com.jayveerraj.musicplayer.settings.ui.WrappedDialogPreference
 import com.jayveerraj.musicplayer.ui.MusicPlayerToolbar
+import com.jayveerraj.musicplayer.ui.setSharedAxisXTransitions
 import com.jayveerraj.musicplayer.util.systemBarInsetsCompat
 import timber.log.Timber as L
 
@@ -59,10 +59,7 @@ abstract class BasePreferenceFragment(@XmlRes private val screen: Int) :
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enterTransition = MaterialSharedAxis(MaterialSharedAxis.X, true)
-        returnTransition = MaterialSharedAxis(MaterialSharedAxis.X, false)
-        exitTransition = MaterialSharedAxis(MaterialSharedAxis.X, true)
-        reenterTransition = MaterialSharedAxis(MaterialSharedAxis.X, false)
+        setSharedAxisXTransitions()
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

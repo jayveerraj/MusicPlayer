@@ -31,7 +31,6 @@ import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
-import com.google.android.material.transition.MaterialSharedAxis
 import com.jayveerraj.musicplayer.R
 import com.jayveerraj.musicplayer.databinding.FragmentSearchBinding
 import com.jayveerraj.musicplayer.detail.DetailViewModel
@@ -57,6 +56,7 @@ import com.jayveerraj.musicplayer.music.PlaylistMessage
 import com.jayveerraj.musicplayer.playback.PlaybackDecision
 import com.jayveerraj.musicplayer.playback.PlaybackViewModel
 import com.jayveerraj.musicplayer.ui.FadingToolbarOffsetListener
+import com.jayveerraj.musicplayer.ui.setSharedAxisXTransitions
 import com.jayveerraj.musicplayer.util.collect
 import com.jayveerraj.musicplayer.util.collectImmediately
 import com.jayveerraj.musicplayer.util.context
@@ -87,10 +87,7 @@ class SearchFragment : ListFragment<Music, FragmentSearchBinding>() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enterTransition = MaterialSharedAxis(MaterialSharedAxis.Z, true)
-        returnTransition = MaterialSharedAxis(MaterialSharedAxis.Z, false)
-        exitTransition = MaterialSharedAxis(MaterialSharedAxis.Z, true)
-        reenterTransition = MaterialSharedAxis(MaterialSharedAxis.Z, false)
+        setSharedAxisXTransitions()
     }
 
     override fun onCreateBinding(inflater: LayoutInflater) = FragmentSearchBinding.inflate(inflater)
