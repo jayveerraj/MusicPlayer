@@ -91,6 +91,7 @@ class ExoPlaybackStateHolder(
     private val restoreScope = CoroutineScope(Dispatchers.IO + saveJob)
     private var currentSaveJob: Job? = null
     private var openAudioEffectSession = false
+    private var consecutiveErrors = 0
 
     var sessionOngoing = false
         private set
@@ -253,6 +254,7 @@ class ExoPlaybackStateHolder(
 
     override fun newPlayback(command: PlaybackCommand) {
         parent = command.parent
+        consecutiveErrors = 0
         player.shuffleModeEnabled = command.shuffled
         player.setMediaItems(command.queue.map { it.buildMediaItem() })
         val startIndex =
@@ -473,6 +475,12 @@ class ExoPlaybackStateHolder(
     override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
         super.onPlayWhenReadyChanged(playWhenReady, reason)
 
+        if (playWhenReady && player.playerError != null) {
+            // Playback gave up after every track failed, retry now that the user asked to play.
+            consecutiveErrors = 0
+            player.prepare()
+        }
+
         if (player.playWhenReady) {
             // Mark that we have started playing so that the notification can now be posted.
             L.d("Player has started playing")
@@ -532,8 +540,23 @@ class ExoPlaybackStateHolder(
         // If there's any issue, just go to the next song.
         L.e("Player error occurred")
         L.e(error.stackTraceToString())
+        if (++consecutiveErrors >= player.mediaItemCount) {
+            // Every track in the queue failed in a row, skipping on would just loop forever.
+            // Stay unprepared: renderers keep running while paused, so preparing again would
+            // immediately hit the same error. Pressing play prepares again.
+            L.e("Every track failed to play, stopping")
+            player.pause()
+            return
+        }
         player.prepare()
         playbackManager.next()
+    }
+
+    override fun onIsPlayingChanged(isPlaying: Boolean) {
+        super.onIsPlayingChanged(isPlaying)
+        if (isPlaying) {
+            consecutiveErrors = 0
+        }
     }
 
     private fun broadcastAudioEffectAction(event: String) {

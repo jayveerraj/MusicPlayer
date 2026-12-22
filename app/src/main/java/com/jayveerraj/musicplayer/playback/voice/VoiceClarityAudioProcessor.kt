@@ -80,6 +80,13 @@ constructor(private val playbackSettings: PlaybackSettings) :
     }
 
     override fun queueInput(inputBuffer: ByteBuffer) {
+        if (!inputBuffer.hasRemaining()) {
+            // The pipeline polls with its shared empty buffer. Before any real input arrives,
+            // replaceOutputBuffer would hand that same buffer back and it can't be copied onto
+            // itself.
+            return
+        }
+
         val level = requested
         if (level != applied) {
             setUp(level)
